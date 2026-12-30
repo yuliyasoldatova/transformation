@@ -1231,7 +1231,7 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
 #s-rhythm .rh-period-button{min-height:44px;border:1px solid #D4BFA5;border-radius:12px;background:linear-gradient(145deg,#FFFCF7,#F1E4D4);color:#5F4930;box-shadow:0 3px 7px #654F3414;font-weight:600}
 #s-rhythm .rh-period-current{color:#786A5C}
 #s-rhythm .rh-period-button:hover{background:#FFFDF9;box-shadow:var(--rh-shadow)}
-/* Home: elevated full-card targets. The visible button's hit area fills the card. */
+/* Home: elevated full-card targets. The parent card responds to pointer clicks; the native button remains a keyboard target. */
 .rh-home-card .rh-grid{gap:13px;margin-top:17px}
 .rh-home-card .rh-mini{--rh-mini-edge:#D5B98F;--rh-mini-fill:#F4E8D7;--rh-mini-hover:#F0DCC1;position:relative;display:flex;flex-direction:column;padding:18px;border-radius:18px;border:1px solid var(--rh-mini-edge);background:linear-gradient(145deg,#FFFDF9,var(--rh-mini-fill));box-shadow:var(--rh-shadow),inset 0 1px 0 #fff;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .rh-home-card .rh-mini-month{--rh-mini-edge:#D8B4A8;--rh-mini-fill:#F1DCD4;--rh-mini-hover:#EACCBF}
@@ -1239,7 +1239,8 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
 .rh-home-card .rh-mini h3{font-size:23px;line-height:1.17}
 .rh-home-card .rh-mini .rh-muted{margin-bottom:15px}
 .rh-home-card .rh-mini-cta{margin:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid var(--rh-mini-edge);background:#FFFDF7A6;color:#5D4934;border-radius:11px;padding:11px 12px;text-decoration:none;font-size:14px;line-height:1.4;font-weight:700;box-shadow:0 2px 5px #4533220D}
-.rh-home-card .rh-mini-cta::after{content:"";position:absolute;inset:0;border-radius:18px}
+.rh-home-card .rh-mini{cursor:pointer}
+.rh-home-card .rh-mini-cta{cursor:pointer}
 .rh-home-card .rh-mini-cta span{font-size:20px;line-height:1;transition:transform .18s}
 @media(hover:hover){.rh-home-card .rh-mini:hover{transform:translateY(-3px);box-shadow:var(--rh-elevate);border-color:#BFA17A}.rh-home-card .rh-mini:hover .rh-mini-cta{background:var(--rh-mini-hover)}.rh-home-card .rh-mini:hover .rh-mini-cta span{transform:translateX(3px)}}
 .rh-home-card .rh-mini:focus-within{outline:2px solid #9E7846;outline-offset:3px}
@@ -8076,7 +8077,7 @@ function summaryHTML(){
  if(!state()||!S.ready)return '<div class="rh-muted">Загружаем персональный ритм…</div>';
  if(!S.birth)return '<p>Укажи дату рождения один раз, чтобы получать новый ориентир каждый день.</p><button class="rh-btn" onclick="window.senimRhythmOpen(\'day\')">Настроить мой ритм</button>';
  const all=calc(S.birth,today());
- return '<div class="rh-grid">'+['year','month','day'].map(k=>{const ns=all[k],main=E[ns[0]-1];return '<section class="rh-mini rh-mini-'+k+'"><small>'+labels[k]+' · '+h(title(periodKey(k)))+'</small><div class="rh-nums">'+numLine(ns)+'</div><h3>'+h(main.name)+'</h3><p>'+h(main.focus)+'.</p><p class="rh-muted">'+h(ns.map((n,i)=>n+' · '+E[n-1].name).join(' / '))+'</p><button class="rh-textbtn rh-mini-cta" onclick="window.senimRhythmOpen(\''+k+'\')">Подробнее <span aria-hidden="true">→</span></button></section>';}).join('')+'</div><div class="rh-today-preview"><h3>Три шага на сегодня</h3><ul>'+suggestions(all.day,'day',false).map(t=>'<li>'+h(t)+'</li>').join('')+'</ul></div><div class="rh-footer"><span>Персональный ритм · '+(paid()?'полный доступ':'бесплатный обзор')+'</span><button class="rh-textbtn" onclick="window.senimRhythmOpen(\'archive\')">Мои записи →</button></div>';
+ return '<div class="rh-grid">'+['year','month','day'].map(k=>{const ns=all[k],main=E[ns[0]-1];return '<section class="rh-mini rh-mini-'+k+'" onclick="if(!event.target.closest(\'button\'))window.senimRhythmOpen(\''+k+'\')"><small>'+labels[k]+' · '+h(title(periodKey(k)))+'</small><div class="rh-nums">'+numLine(ns)+'</div><h3>'+h(main.name)+'</h3><p>'+h(main.focus)+'.</p><p class="rh-muted">'+h(ns.map((n,i)=>n+' · '+E[n-1].name).join(' / '))+'</p><button class="rh-textbtn rh-mini-cta" onclick="window.senimRhythmOpen(\''+k+'\')">Подробнее <span aria-hidden="true">→</span></button></section>';}).join('')+'</div><div class="rh-today-preview"><h3>Три шага на сегодня</h3><ul>'+suggestions(all.day,'day',false).map(t=>'<li>'+h(t)+'</li>').join('')+'</ul></div><div class="rh-footer"><span>Персональный ритм · '+(paid()?'полный доступ':'бесплатный обзор')+'</span><button class="rh-textbtn" onclick="window.senimRhythmOpen(\'archive\')">Мои записи →</button></div>';
 }
 function home(id){
  const el=g(hosts[id]);if(!el)return;const uid=CU?.uid,token=++serial;
