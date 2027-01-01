@@ -1376,6 +1376,42 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
 #s-rhythm .rh-status-link{background:#FFFDF9;border:1px solid #BCCBB3;padding:8px 10px;border-radius:9px;color:#466348;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none;min-height:36px}
 #s-rhythm .rh-save-indicator[data-state=idle]{background:#F4EFE5;color:#8C795D;border-color:#D6C6AB}
 </style>
+<style id="senim-direct-registration-style">
+/* SENIM: separate registration view, preserving the existing form and authentication. */
+#s-login .ts-nav-registration {font-weight:700!important;color:#526d52!important}
+#s-login .ts-register-primary {background:#58745b!important;color:#fff!important;border:1px solid #58745b!important;font-size:16px;font-weight:650;padding:15px 24px;box-shadow:0 7px 18px rgba(65,102,70,.18);border-radius:10px}
+#s-login .ts-register-primary:hover {background:#49634c!important}
+#s-login .ts-registration-brand {display:none}
+#s-login.ts-registration-only {padding:26px 18px 36px;gap:0;min-height:100dvh;justify-content:flex-start}
+#s-login.ts-registration-only .ts-landing,#s-login.ts-registration-only .login-public-booking {display:none!important}
+#s-login.ts-registration-only .ts-registration-brand {display:flex!important;flex-direction:column;align-items:center;gap:8px;margin:0 0 13px!important;width:100%;max-width:470px}
+#s-login.ts-registration-only .ts-registration-brand img {width:54px;height:54px;object-fit:contain}
+#s-login.ts-registration-only .ts-registration-brand strong {font-size:14px;letter-spacing:1.4px;color:#51443d}
+#s-login.ts-registration-only .ts-registration-brand a {font-size:13px;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;color:#68584f!important}
+#s-login.ts-registration-only .ts-auth-head {padding:0 0 13px!important;margin:0!important;max-width:470px}
+#s-login.ts-registration-only .ts-auth-head h2 {font-size:clamp(29px,6.8vw,39px);margin:6px 0 7px;line-height:1.1}
+#s-login.ts-registration-only .ts-auth-head p {font-size:14px;margin:0!important;line-height:1.5}
+#s-login.ts-registration-only #login-role-title {display:none}
+#s-login.ts-registration-only .login-card {max-width:470px;padding:22px;border-radius:22px;margin:0!important}
+#s-login.ts-registration-only #ts-registration-invite:not([hidden]) {margin:0 0 14px;padding:12px 13px;border-radius:12px;background:#e9f0e4;color:#40563d;font-size:13px;line-height:1.5;border:1px solid #d1dfcb}
+#s-login.ts-registration-only #ts-registration-invite[hidden] {display:none!important}
+#s-login.ts-registration-only #auth-spec-code {letter-spacing:2px!important}
+#s-login.ts-registration-only #auth-btn {background:#58745b!important;color:#fff!important;font-size:16px!important;font-weight:650!important}
+#s-login.ts-registration-only #auth-role-hint {font-size:12px!important;line-height:1.4}
+#s-login.ts-registration-only .ltabs {display:flex;gap:8px}
+#s-login.ts-registration-only .ltab {flex:1;min-height:42px;font-size:14px}
+#s-login.ts-registration-only #btn-login-mode,#s-login.ts-registration-only #btn-reg-mode {min-height:42px;font-size:14px!important}
+#s-login.ts-registration-only input {min-height:44px}
+@media(max-width:520px){
+ #s-login .ts-actions {flex-direction:column;max-width:360px;margin:0 auto}
+ #s-login .ts-actions a,#s-login .ts-actions button {width:100%;text-align:center}
+ #s-login.ts-registration-only {padding:17px 15px 24px}
+ #s-login.ts-registration-only .ts-registration-brand {gap:5px;margin-bottom:8px!important}
+ #s-login.ts-registration-only .ts-registration-brand img {width:44px;height:44px}
+ #s-login.ts-registration-only .login-card {padding:17px}
+}
+
+</style>
 </head>
 <body>
 <!-- BUILD: DASHBOARD-CLIENT-TABLE-CALENDAR-DATE-FIX-2026-08-29 -->
@@ -1393,16 +1429,17 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
 <!-- LOGIN -->
 <div id="s-login" class="screen active">
   <section class="ts-landing" aria-label="SENIM Expert Space">
-    <nav class="ts-nav"><div class="ts-brand"><img src="favicon.png" alt="">SENIM EXPERT SPACE</div><div class="ts-nav-links"><a href="#ts-programs" onclick="document.getElementById('ts-programs').scrollIntoView({behavior:'smooth'});return false">Программы</a><a href="#ts-coaching">Коучинг</a><a href="#ts-experts" onclick="document.getElementById('ts-experts').scrollIntoView({behavior:'smooth'});return false">Эксперты</a><a href="#ts-auth" onclick="document.getElementById('ts-auth').scrollIntoView({behavior:'smooth'});return false">Войти</a></div></nav>
-    <section class="ts-hero"><img src="senim-expert-logo-transparent.png?v=20261013-2" alt="SENIM Expert" class="brand-logo-main"><h1>Добро пожаловать в пространство осознанных изменений</h1><p>Здесь можно лучше понять себя, обрести внутренние опоры и создавать жизнь, которая тебе откликается. В своём ритме, с уважением к себе.</p><div class="ts-actions"><button type="button" class="ts-button" onclick="document.getElementById('ts-discover').scrollIntoView({behavior:'smooth'})">Получить бесплатный отчёт</button><button type="button" class="ts-button alt" onclick="document.getElementById('ts-auth').scrollIntoView({behavior:'smooth'})">Личный кабинет</button></div></section>
+    <nav class="ts-nav"><div class="ts-brand"><img src="favicon.png" alt="">SENIM EXPERT SPACE</div><div class="ts-nav-links"><a href="#ts-programs" onclick="document.getElementById('ts-programs').scrollIntoView({behavior:'smooth'});return false">Программы</a><a href="#ts-coaching">Коучинг</a><a href="#ts-experts" onclick="document.getElementById('ts-experts').scrollIntoView({behavior:'smooth'});return false">Эксперты</a><a class="ts-nav-registration" href="?register=1">Регистрация</a><a href="#ts-auth" onclick="document.getElementById('ts-auth').scrollIntoView({behavior:'smooth'});return false">Войти</a></div></nav>
+    <section class="ts-hero"><img src="senim-expert-logo-transparent.png?v=20261013-2" alt="SENIM Expert" class="brand-logo-main"><h1>Добро пожаловать в пространство осознанных изменений</h1><p>Здесь можно лучше понять себя, обрести внутренние опоры и создавать жизнь, которая тебе откликается. В своём ритме, с уважением к себе.</p><div class="ts-actions"><a class="ts-button ts-register-primary" href="?register=1">Зарегистрироваться бесплатно</a><button type="button" class="ts-button alt" onclick="document.getElementById('ts-discover').scrollIntoView({behavior:'smooth'})">Получить бесплатный отчёт</button><button type="button" class="ts-button alt" onclick="document.getElementById('ts-auth').scrollIntoView({behavior:'smooth'})">Войти в личный кабинет</button></div></section>
     <section id="ts-discover" class="ts-section"><div class="ts-kicker">Бесплатные мини-отчёты · без регистрации</div><h2>Начни с интереса к себе</h2><p>Выбери тему, которая откликается сейчас. Получи персональные символические подсказки по дате рождения и попробуй первые уроки программы.</p><div class="ts-grid"><article class="ts-feature"><small>01 · РЕСУРС</small><h3>Мой код восстановления</h3><p>Что может помогать возвращать силы и ощущение опоры?</p><a class="ts-button" href="resource.html">Получить отчёт</a></article><article class="ts-feature"><small>02 · ЖЕЛАНИЯ</small><h3>Мой код чувственности</h3><p>Что помогает слышать свои желания и наслаждаться жизнью?</p><a class="ts-button" href="desires.html">Получить отчёт</a></article><article class="ts-feature"><small>03 · САМОВЫРАЖЕНИЕ</small><h3>Мой стиль проявленности</h3><p>Найди свой способ говорить, творить и быть заметной.</p><a class="ts-button" href="visibility.html">Получить отчёт</a></article></div></section><section id="ts-programs" class="ts-section"><div class="ts-kicker">Твоя жизнь · Твой ритм · Твой путь</div><h2>Пространство возможностей</h2><p>Выбери формат развития, который подходит тебе сейчас. Твои открытия, письма, решения и история развития сохраняются в личном кабинете.</p><div class="ts-grid"><article class="ts-feature"><small>01 / TRANSFORMATION JOURNEY</small><h3>Мой путь к себе</h3><p>Семь этапов личностного развития. Первая программа «Из хаоса к ясности» — 21 день, первые три задания бесплатно после запуска.</p></article><article class="ts-feature"><small>02 / TRANSFORMATION LAB · В ПЛАНАХ</small><h3>Лаборатория изменений</h3><p>Короткие практические программы по конкретным жизненным запросам.</p></article><article class="ts-feature"><small>03 / TRANSFORMATION 365 · В ПЛАНАХ</small><h3>365 дней развития</h3><p>Ежедневные вопросы, практики и пространство для рефлексии.</p></article><article class="ts-feature"><small>04 / EXPERT SPACE</small><h3>Пространство экспертов</h3><p>Профессиональное сопровождение и выбор специалиста.</p></article></div></section>
     <section id="ts-navigator" class="ts-section"><div class="ts-kicker">Навигатор развития</div><h2>С чего начать?</h2><p>Что сейчас наиболее актуально для тебя?</p><select aria-label="Текущий запрос" onchange="document.getElementById('ts-result').textContent=this.value?'Возможная отправная точка: '+this.value:''"><option value="">Выбери то, что тебе откликается</option><option value="Из хаоса к ясности">В моей жизни слишком много хаоса</option><option value="Искусство быть в ресурсе (в планах)">Мне не хватает сил</option><option value="Возвращение к себе (в планах)">Не понимаю, чего хочу</option><option value="Моя аутентичность (в планах)">Хочу быть собой</option><option value="Проявленность без страха (в планах)">Боюсь проявляться</option><option value="Алхимия роста (в планах)">Хочу реализовать свой потенциал</option><option value="Поток жизни (в планах)">Хочу изменить качество жизни</option></select><p id="ts-result" aria-live="polite"></p><p class="ts-note">Навигатор помогает выбрать тему для самостоятельного развития, но не является психологической диагностикой.</p></section>
     <section id="ts-coaching" class="ts-section"><div class="ts-kicker">Личное сопровождение</div><div class="ts-expert"><h3>Индивидуальный коучинг с Юлией Солдатовой</h3><p><strong>Юлия Солдатова</strong> — коуч, игротерапевт, МАК-терапевт, автор трансформационных игр и основатель SENIM Expert Space.</p><p><strong>Master Life Coach</strong> — Transformation Academy, США. Коучинг с опорой на профессиональные стандарты ICF.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:16px 0"><div style="border:1px solid rgba(125,150,115,.35);border-radius:12px;padding:12px;min-width:0"><strong style="font-size:1.4em;color:inherit">9+ лет</strong><div style="font-size:.88em;line-height:1.4;margin-top:5px">в сфере самопознания и развития</div></div><div style="border:1px solid rgba(125,150,115,.35);border-radius:12px;padding:12px;min-width:0"><strong style="font-size:1.4em;color:inherit">100+</strong><div style="font-size:.88em;line-height:1.4;margin-top:5px">проведённых трансформационных игр</div></div><div style="border:1px solid rgba(125,150,115,.35);border-radius:12px;padding:12px;min-width:0"><strong style="font-size:1.4em;color:inherit">3</strong><div style="font-size:.88em;line-height:1.4;margin-top:5px">авторские игры</div></div></div><details style="margin:16px 0;padding:12px 14px;border:1px solid rgba(125,150,115,.4);border-radius:12px"><summary style="cursor:pointer;font-weight:600;line-height:1.5">О Юлии и её подходе</summary><div style="margin-top:14px"><h4>Профессиональное образование и подход</h4><ul style="padding-left:1.25em;line-height:1.6;margin:8px 0 14px"><li>Master Life Coach — Transformation Academy, США.</li><li>Коучинг с опорой на профессиональные стандарты International Coaching Federation (ICF).</li><li>Метафорические ассоциативные карты.</li><li>Авторские игровые методики самопознания.</li></ul><h4>Профессиональный опыт</h4><ul style="padding-left:1.25em;line-height:1.6;margin:8px 0 14px"><li>Более 9 лет в сфере самопознания и личностного развития.</li><li>Более 100 проведённых трансформационных игр.</li><li>Автор трёх трансформационных игр: «Моя аутентичность», «Поток жизни», «Чакровая диагностика».</li><li>Основатель авторской платформы SENIM Expert Space.</li></ul><h4>Моя философия и подход</h4><p>В своей работе я объединяю профессиональный коучинг, метафорические карты и авторские инструменты самопознания.</p><p>Мне важно помочь человеку не просто разобраться в себе, но и понять, как использовать свои способности, желания, знания и внутренние ресурсы в реальной жизни.</p><p>Я не даю готовых ответов и не навязываю собственное представление о том, как правильно жить.</p><p>Я создаю пространство, в котором можно свободно исследовать себя, переосмысливать привычные решения, находить новые возможности и постепенно создавать жизнь, которую действительно хочется проживать.</p><h4>Два формата работы со мной</h4><ul style="padding-left:1.25em;line-height:1.6;margin:8px 0 14px"><li>Индивидуальное коучинговое сопровождение.</li><li>Самостоятельное развитие в SENIM Expert Space.</li></ul><p><strong>Познавать себя. Понимать себя. Выбирать себя.</strong></p></div></details><p><b>80 000 ₸ в месяц</b> · контракт 3 месяца · 1 встреча в неделю по 60 минут.</p><p>Полный клиентский доступ к SENIM Expert Space на период оплаченного сопровождения включён. Все опубликованные программы, персональные подсказки, метафорические практики и личный гид без отдельной подписки.</p><p>Начни с бесплатной ознакомительной встречи.</p><a class="ts-button" href="https://t.me/senimexpertbot?start=booking" target="_blank" rel="noopener noreferrer">Записаться на знакомство</a></div></section><section id="ts-experts" class="ts-section"><div class="ts-kicker">EXPERT SPACE</div><h2>Тебе необязательно идти одной</h2><p>Профессиональное сопровождение для тех, кому важно двигаться вместе со специалистом.</p><div class="ts-expert"><h2>Пространство экспертов</h2><p>Выбери специалиста из опубликованных профилей. Можно также записаться по коду своего специалиста.</p><button type="button" class="ts-button" onclick="window.v4PublicExperts()">Познакомиться с экспертами</button><button type="button" class="ts-button alt" onclick="window.openPublicBooking()">Записаться по коду специалиста</button><div id="v4-public-experts"></div></div></section>
   </section>
-  <div class="ts-auth-head" id="ts-auth"><div id="ts-funnel-auth" hidden style="padding:16px;background:#e7eddf;border-radius:12px;margin-bottom:18px;text-align:left;color:#506348"></div><div class="ts-kicker">Личный кабинет</div><h2>Твоё личное пространство</h2><p>Войди в свой кабинет или зарегистрируйся. Для самостоятельного развития код специалиста не нужен.</p>
+  <div class="ts-registration-brand"><a href="/">← О платформе</a><img src="favicon.png" alt=""><strong>SENIM EXPERT SPACE</strong></div><div class="ts-auth-head" id="ts-auth"><div id="ts-funnel-auth" hidden style="padding:16px;background:#e7eddf;border-radius:12px;margin-bottom:18px;text-align:left;color:#506348"></div><div class="ts-kicker" id="ts-auth-kicker">Личный кабинет</div><h2 id="ts-auth-title">Твоё личное пространство</h2><p id="ts-auth-intro">Войди в свой кабинет или зарегистрируйся. Для самостоятельного развития код специалиста не нужен.</p>
     <div id="login-role-title" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;color:var(--text);letter-spacing:.2px;line-height:1.05;margin-top:8px">Кабинет специалиста</div>
   </div>
   <div class="login-card">
+    <p id="ts-registration-invite" hidden role="status"></p>
     <div class="ltabs">
       <button class="ltab active" id="tab-specialist" onclick="window.setRole('specialist')">Специалист</button>
       <button class="ltab" id="tab-client" onclick="window.setRole('client')">Клиент</button>
@@ -1410,28 +1447,28 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
     <div id="auth-role-hint" style="font-size:11px;color:rgba(255,255,255,.4);text-align:center;margin-bottom:8px;min-height:16px"></div>
     <!-- Mode toggle -->
     <div style="display:flex;gap:8px;margin-bottom:20px">
-      <button id="btn-login-mode" onclick="window.setAuthMode('login')" id="btn-login-mode" style="flex:1;padding:9px;border-radius:10px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#f7f3ee;font-family:Jost,sans-serif;font-size:13px;cursor:pointer;font-weight:600">Войти</button>
-      <button id="btn-reg-mode" onclick="window.setAuthMode('register')" id="btn-reg-mode" style="flex:1;padding:9px;border-radius:10px;border:2px solid rgba(212,168,83,.5);background:rgba(212,168,83,.12);color:#d4a853;font-family:Jost,sans-serif;font-size:13px;cursor:pointer;font-weight:600">Регистрация</button>
+      <button id="btn-login-mode" onclick="window.setAuthMode('login')" style="flex:1;padding:9px;border-radius:10px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#f7f3ee;font-family:Jost,sans-serif;font-size:13px;cursor:pointer;font-weight:600">Войти</button>
+      <button id="btn-reg-mode" onclick="window.setAuthMode('register')" style="flex:1;padding:9px;border-radius:10px;border:2px solid rgba(212,168,83,.5);background:rgba(212,168,83,.12);color:#d4a853;font-family:Jost,sans-serif;font-size:13px;cursor:pointer;font-weight:600">Регистрация</button>
     </div>
     <!-- Name (register only) -->
     <div id="auth-name-row" style="display:none;margin-bottom:14px">
-      <label style="display:block;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Имя</label>
-      <input id="auth-name" type="text" placeholder="Ваше имя" style="width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Jost,sans-serif;font-size:15px;outline:none">
+      <label for="auth-name" style="display:block;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Имя</label>
+      <input id="auth-name" type="text" autocomplete="name" placeholder="Ваше имя" style="width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Jost,sans-serif;font-size:15px;outline:none">
     </div>
     <!-- Email -->
     <div style="margin-bottom:14px">
-      <label style="display:block;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Email</label>
-      <input id="login-name-input" type="email" placeholder="your@email.com" style="width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Jost,sans-serif;font-size:15px;outline:none">
+      <label for="login-name-input" style="display:block;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Email</label>
+      <input id="login-name-input" type="email" autocomplete="email" placeholder="your@email.com" style="width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Jost,sans-serif;font-size:15px;outline:none">
     </div>
     <!-- Password -->
     <div style="margin-bottom:14px">
-      <label style="display:block;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Пароль</label>
-      <input id="login-pass-input" type="password" placeholder="••••••" style="width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Jost,sans-serif;font-size:15px;outline:none">
+      <label for="login-pass-input" style="display:block;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Пароль</label>
+      <input id="login-pass-input" type="password" autocomplete="current-password" placeholder="••••••" style="width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Jost,sans-serif;font-size:15px;outline:none">
     </div>
     <!-- Specialist code (client register only) -->
     <div id="auth-specialist-code-row" style="display:none;margin-bottom:14px">
-      <label style="display:block;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Код специалиста</label>
-      <input id="auth-spec-code" type="text" placeholder="XXXXXX" style="width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(212,168,83,.4);background:rgba(212,168,83,.1);color:#d4a853;font-family:Jost,sans-serif;font-size:15px;outline:none;letter-spacing:4px;text-transform:uppercase">
+      <label for="auth-spec-code" style="display:block;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">Код специалиста</label>
+      <input id="auth-spec-code" type="text" maxlength="16" autocomplete="off" placeholder="XXXXXX" style="width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(212,168,83,.4);background:rgba(212,168,83,.1);color:#d4a853;font-family:Jost,sans-serif;font-size:15px;outline:none;letter-spacing:4px;text-transform:uppercase">
       <div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:5px">Если у вас есть специалист, введите его код. Для самостоятельного развития оставьте поле пустым.</div>
     </div>
     <!-- Error -->
@@ -3368,6 +3405,7 @@ function setRole(r) {
     if(r==='client') hint.textContent='Можно зарегистрироваться самостоятельно или по коду специалиста';
     else hint.textContent='';
   }
+  tsRegistrationSync();
 }
 
 function setAuthMode(mode) {
@@ -3381,6 +3419,8 @@ function setAuthMode(mode) {
     bl.style.opacity=isReg?'0.6':'1'; bl.style.fontWeight=isReg?'400':'700';
     br.style.opacity=isReg?'1':'0.6'; br.style.fontWeight=isReg?'700':'400';
   }
+  const pass=g('login-pass-input');if(pass)pass.autocomplete=isReg?'new-password':'current-password';
+  tsRegistrationSync();
 }
 
 function validLinkValue(v) {
@@ -8099,14 +8139,50 @@ async function tsFunnelAfterAuth(){const pid=tsFunnelQuery();if(!pid||tsFunnelBu
 function tsFunnelWelcome(){const pid=J.funnelPid||tsFunnelActive?.pid;if(!Object.prototype.hasOwnProperty.call(TS_FUNNEL_PROGRAMS,pid))return jCatalog();const x=J.library?.[pid],run=J.runs.find(r=>r.programId===pid&&!r.finishedAt),date=tsFunnelImport?.uid===J.uid?tsFunnelImport.date:null;return `<section class="j-card j-hero"><small>ТВОЙ СЛЕДУЮЩИЙ ШАГ</small><h2>${jEsc(jTitle(pid))}</h2><p>Ты уже познакомилась с персональным отчётом. Теперь можно исследовать эту тему на практике. Первые три урока доступны бесплатно, без оплаты.</p>${x?.program?(run?jBtn('Продолжить моё прохождение',`window.journeyRun('${jEsc(run.id)}')`):jBtn('Начать 3 бесплатных урока',`window.journeyStartFor('${pid}')`)):'<p>Эта программа ещё не опубликована. Посмотри другие доступные направления.</p>'}<p>Персональные подсказки можно включить по желанию. ${date&&!J.personalProfile?.birthDate?'Дата из мини-отчёта готова для подстановки; сохрани её только если хочешь.':J.personalProfile?.birthDate?'Твой существующий профиль остаётся без изменений.':'Дата рождения не обязательна.'}</p>${jBtn('Настроить персональные подсказки',"window.tsFunnelProfile()",true)}${jBtn('Все программы',"window.journeyTab('catalog')",true)}</section>`;}
 window.tsFunnelProfile=()=>{if(jGuard())window.journeyTab('personal');};
 function tsFunnelPrefill(){const el=g('jp-date');if(!el||J.personalProfileError||J.personalProfile?.birthDate||tsFunnelImport?.uid!==J.uid||!jpValidDate(tsFunnelImport?.date||''))return;el.value=tsFunnelImport.date;tsFunnelImport=null;jMsg('Дата подставлена из мини-отчёта. Нажми «Сохранить настройки», если хочешь сохранить её в профиле.');}
+// Direct registration entry: public links only prefill the optional specialist code.
+function tsRegistrationQuery(){
+ const v=new URLSearchParams(location.search).get('register');
+ if(v===null)return null;
+ if(v==='1'||v==='')return {code:''};
+ const code=v.trim().toUpperCase();
+ return /^[A-Z0-9]{4,16}$/.test(code)?{code}:null;
+}
+function tsRegistrationSync(){
+ const login=g('s-login');
+ if(!login?.classList.contains('ts-registration-only'))return;
+ const invite=g('ts-registration-invite'),title=g('ts-auth-title'),intro=g('ts-auth-intro'),kicker=g('ts-auth-kicker');
+ const person=authRole==='client',reg=authMode==='register';
+ const input=g('auth-spec-code'),code=String(input?.value||'').trim().toUpperCase();
+ if(title)title.textContent=reg?(person?'Создай личный кабинет':'Регистрация специалиста'):'Войдите в свой кабинет';
+ if(kicker)kicker.textContent=reg?(person?'БЕСПЛАТНАЯ РЕГИСТРАЦИЯ':'ПРОФЕССИОНАЛЬНЫЙ КАБИНЕТ'):'ЛИЧНЫЙ КАБИНЕТ';
+ if(intro)intro.textContent=reg?(person?'Начни знакомство с SENIM Expert Space. Заполни данные и подтверди электронную почту.':'Создайте профессиональный аккаунт для работы с клиентами.'):'Введите почту и пароль уже зарегистрированного аккаунта.';
+ if(invite){
+  invite.hidden=!(person&&reg&&code);
+  invite.textContent=person&&reg&&code?(code==='T4K8GZ'?'По приглашению Юлии Солдатовой. Твой аккаунт будет связан с её кабинетом специалиста. Код можно изменить или удалить.':'По приглашению специалиста. Твой аккаунт будет связан со специалистом, чей код указан в форме. Код можно изменить или удалить.'):'';
+ }
+}
+function tsRegistrationInit(){
+ const invite=tsRegistrationQuery();
+ if(!invite||auth.currentUser||CU?.uid)return false;
+ const login=g('s-login');if(!login)return false;
+ login.classList.add('ts-registration-only');
+ showS('s-login');
+ setRole('client');setAuthMode('register');
+ const input=g('auth-spec-code');if(input){input.value=invite.code;input.addEventListener('input',tsRegistrationSync);}
+ tsRegistrationSync();
+ // The focused page opens at the form itself; avoid a hash anchor pointing into the landing page.
+ window.scrollTo(0,0);
+ return true;
+}
+
 // ===== INIT =====
 window.addEventListener('load',()=>{
   const pid=tsFunnelQuery();
-  if(pid&&CU?.uid&&auth.currentUser?.emailVerified)return;
-  if(pid&&auth.currentUser&&!auth.currentUser.emailVerified)return;
+  if(auth.currentUser||CU?.uid)return;
+  if(tsRegistrationInit())return;
   showS('s-login');
   if(pid){setRole('client');setAuthMode('register');const el=g('ts-funnel-auth');if(el){el.hidden=false;el.textContent='Твоя программа: '+jTitle(pid)+'. Создай бесплатный аккаунт без кода специалиста или войди, если он уже есть.';}g('ts-auth')?.scrollIntoView({behavior:'auto'});}
-  else{setAuthMode('login');setRole('specialist');}
+  else{setAuthMode('login');setRole('specialist');if(location.hash==='#ts-auth')g('ts-auth')?.scrollIntoView({behavior:'auto'});}
 });
 
 </script>
