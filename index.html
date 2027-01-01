@@ -7903,9 +7903,112 @@ window.v4DraftLoad=async()=>{if(!v4Own()||!jPaid())return;try{const s=await db.c
 window.v4DraftSave=async()=>{if(!v4Own()||!jPaid())return;const p={code:J.profile?.code||CU.code,updatedAt:jNow()};for(const k of ['name','direction','bio','price'])p[k]=g('v4-expert-'+k)?.value.trim()||'';if(!p.name||!p.direction||!p.bio||!p.code)return jMsg('Заполните имя, направление и описание');try{await db.collection('journeyExpertDrafts').doc(J.uid).set(p);jMsg('Черновик сохранён и доступен администратору для модерации.');}catch(e){jMsg(e.message);}};
 window.v4Unpublish=async()=>{if(!v4Own()||!confirm('Снять профиль с публикации?'))return;try{await db.collection('journeyExpertDirectory').doc(J.uid).delete();jMsg('Профиль снят с публикации.');}catch(e){jMsg(e.message);}};
 function jExpert(){return jExpertLegacy()+`<section class="j-card"><h3>Лицензии для клиентов</h3><p>Пакеты доступов на 90 дней: 1 — 7 900 ₸; 5 — 34 900 ₸; 10 — 64 900 ₸; 20 — 119 000 ₸. Подтверждение и выдача доступа владельцем по UID клиента. Автоматического списания пакетов пока нет.</p>${jPaid()?'<a class="j-btn" href="https://t.me/yuliya_soldatova" target="_blank" rel="noopener noreferrer">Запросить пакет</a>':''}</section>`;}
-function jAdminUI(){return `<section class="j-card"><h2>Управление программой</h2><p>Импорт каждой программы отдельным закрытым JSON (21 урок). История Clarity V1/V2 сохраняется. Не размещайте JSON в публичном GitHub.</p><input id="journey-import" type="file" accept="application/json,.json">${jBtn('Опубликовать выбранную версию','window.journeyImport()')}${J_LIBRARY.map(p=>`<p>${jEsc(p.title)} — ${J.library?.[p.id]?.program?'опубликована'+(p.id===J_PID&&J.library[p.id].edition?' (редакция 2)':''):'ожидает публикации'}</p>`).join('')}</section><section class="j-card"><h3>Подтверждение оплаты и доступ</h3><label>UID участника<input id="v4-uid" maxlength="128"></label><label>Программа (для разовой покупки или лицензии)<select id="v4-program">${jProgramOptions()}</select></label><label>Тип покупки<select id="v4-plan">${Object.entries(V4_PLANS).map(([k,p])=>`<option value="${k}">${p.label}</option>`).join('')}</select></label><label>Фактически полученная сумма, ₸<input id="v4-amount" type="number" min="0" step="1" placeholder="Например 9900"></label>${jBtn('Подтвердить и продлить','window.v4Grant()')}${jBtn('Отозвать выбранный доступ','window.v4Revoke()',true)}<p>Разовые и лицензионные доступы продлеваются на 90 дней. Старые бессрочные права не сокращаются. Для пакетов выдавайте лицензии по одному UID, не учитывая оплату пакета повторно.</p></section><section class="j-card"><h3>Модерация Expert Space</h3>${jBtn('Загрузить профили','window.v4Moderate()')}<div id="v4-moderate"></div></section><section class="j-card"><h3>Ручной журнал поступлений</h3>${jBtn('Обновить статистику','window.v4Sales()')}<div id="v4-sales"></div></section>`;}
-window.v4Grant=async()=>{if(!v4Own()||!jAdmin())return;const uid=g('v4-uid')?.value.trim(),kind=g('v4-plan')?.value,pid=g('v4-program')?.value,raw=g('v4-amount')?.value,amount=Number(raw),plan=V4_PLANS[kind];if(!/^[A-Za-z0-9_-]{1,128}$/.test(uid)||!plan||raw===''||!Number.isSafeInteger(amount)||amount<0)return jMsg('Проверьте UID, тариф и сумму');if(['single','license'].includes(kind)&&!J.library?.[pid]?.program)return jMsg('Выберите опубликованную программу');if(!confirm('Подтвердить фактическое поступление и продлить доступ?'))return;const btn=document.activeElement;if(btn)btn.disabled=true;try{const u=await db.collection('users').doc(uid).get();if(!u.exists)throw Error('Аккаунт не найден');const single=['single','license'].includes(kind),ref=single?jRoot(uid).collection('grants').doc(pid):jRoot(uid).collection('memberships').doc('space'),sale=db.collection('journeySales').doc();await db.runTransaction(async t=>{const old=await t.get(ref),d=old.exists?old.data():null;if(single&&d?.active===true&&d.expiresAt==null)throw Error('У пользователя уже есть бессрочный доступ');const ms=Math.max(Date.now(),d?.active===true?(firestoreDate(d.expiresAt)?.getTime()||0):0);const expiresAt=firebase.firestore.Timestamp.fromMillis(ms+plan.days*86400000);t.set(ref,{active:true,expiresAt,updatedAt:jNow(),...(!single?{plan:kind}:{})});t.set(sale,{uid,kind,amount,recordedAt:jNow(),...(single?{programId:pid}:{})});});jMsg('Доступ выдан, поступление записано.');}catch(e){jMsg(e.message);}finally{if(btn)btn.disabled=false;}};
-window.v4Revoke=async()=>{if(!v4Own()||!jAdmin())return;const uid=g('v4-uid')?.value.trim(),kind=g('v4-plan')?.value,pid=g('v4-program')?.value;if(!/^[A-Za-z0-9_-]{1,128}$/.test(uid)||!V4_PLANS[kind]||!confirm('Отозвать этот доступ? Ответы сохранятся.'))return;if(['single','license'].includes(kind)&&!J.library?.[pid]?.program)return jMsg('Выберите программу');try{const ref=['single','license'].includes(kind)?jRoot(uid).collection('grants').doc(pid):jRoot(uid).collection('memberships').doc('space');const d=await ref.get();if(!d.exists)return jMsg('Доступ не найден');await ref.update({active:false,updatedAt:jNow()});jMsg('Доступ отозван');}catch(e){jMsg(e.message);}};
+function jAdminUI(){v4LookupVersion++;v4Account=null;return `<section class="j-card"><h2>Управление программой</h2><p>Импорт каждой программы отдельным закрытым JSON (21 урок). История Clarity V1/V2 сохраняется. Не размещайте JSON в публичном GitHub.</p><input id="journey-import" type="file" accept="application/json,.json">${jBtn('Опубликовать выбранную версию','window.journeyImport()')}${J_LIBRARY.map(p=>`<p>${jEsc(p.title)} — ${J.library?.[p.id]?.program?'опубликована'+(p.id===J_PID&&J.library[p.id].edition?' (редакция 2)':''):'ожидает публикации'}</p>`).join('')}</section><section class="j-card"><h3>Подтверждение оплаты и доступ</h3><p>Найдите зарегистрированного участника по электронной почте, проверьте имя и текущий доступ. UID больше не нужен.</p><label>Электронная почта участника<input id="v4-email" type="email" maxlength="254" placeholder="name@example.com" autocomplete="off" inputmode="email" oninput="window.v4EmailChanged()" onkeydown="if(event.key==='Enter'){event.preventDefault();window.v4FindAccount()}"></label><button type="button" id="v4-find-btn" class="j-btn j-secondary" onclick="window.v4FindAccount()">Найти аккаунт</button><p id="v4-account-result" role="status" aria-live="polite" class="j-muted" style="padding:12px;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere">Введите почту, с которой человек зарегистрировался, и нажмите «Найти аккаунт».</p><label>Тип покупки<select id="v4-plan" onchange="window.v4PlanChanged()">${['monthly','quarterly','annual','single','license'].map(k=>`<option value="${k}">${V4_PLANS[k].label}</option>`).join('')}</select></label><label id="v4-program-label" style="display:none" hidden>Программа (для разовой покупки или лицензии)<select id="v4-program" disabled>${jProgramOptions()}</select></label><label>Фактически полученная сумма, ₸<input id="v4-amount" type="number" min="0" step="1" placeholder="Например 5990; 0 — подарок"></label><button type="button" class="j-btn" id="v4-grant-btn" disabled onclick="window.v4Grant()">Подтвердить и продлить</button><button type="button" class="j-btn j-secondary" id="v4-revoke-btn" disabled onclick="window.v4Revoke()">Отозвать выбранный доступ</button><p>Подписка продлевается от даты окончания действующего доступа, либо с сегодняшнего дня. Разовые и лицензионные доступы продлеваются на 90 дней. Старые бессрочные права не сокращаются. Для пакетов выдавайте лицензии по одному UID, не учитывая оплату пакета повторно.</p></section><section class="j-card"><h3>Модерация Expert Space</h3>${jBtn('Загрузить профили','window.v4Moderate()')}<div id="v4-moderate"></div></section><section class="j-card"><h3>Ручной журнал поступлений</h3>${jBtn('Обновить статистику','window.v4Sales()')}<div id="v4-sales"></div></section>`;}
+
+// Admin-only email lookup. UID remains the database key but is never entered manually.
+let v4Account=null,v4LookupVersion=0,v4AccessBusy=false;
+const v4MayManage=()=>v4Own()&&jAdmin()&&auth.currentUser?.emailVerified===true;
+const v4Address=()=>String(g('v4-email')?.value||'').trim();
+const v4EmailKey=email=>String(email||'').trim().toLowerCase();
+const v4EmailValid=email=>email.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+function v4Selected(){const a=v4Account;return v4MayManage()&&a&&a.state===J&&a.el===g('v4-email')&&a.input===v4Address()?a:null;}
+function v4AccessButtons(){
+ const ready=!!v4Selected()&&!v4AccessBusy;
+ for(const id of ['v4-grant-btn','v4-revoke-btn']){const e=g(id);if(e)e.disabled=!ready;}
+ for(const id of ['v4-email','v4-find-btn','v4-plan','v4-program','v4-amount']){const e=g(id);if(e)e.disabled=v4AccessBusy;}
+ const prog=g('v4-program');if(prog)prog.disabled=v4AccessBusy||!['single','license'].includes(g('v4-plan')?.value);
+}
+function v4AccountMessage(text){const e=g('v4-account-result');if(e)e.textContent=text;}
+window.v4EmailChanged=()=>{v4LookupVersion++;v4Account=null;v4AccountMessage('Введите почту, с которой человек зарегистрировался, и нажмите «Найти аккаунт».');v4AccessButtons();};
+window.v4PlanChanged=()=>{v4AccessButtons();const k=g('v4-plan')?.value;const l=g('v4-program-label');if(l){const show=['single','license'].includes(k);l.hidden=!show;l.style.display=show?'':'none';}};
+async function v4FindAccountByEmail(address){
+ if(!v4EmailValid(address))throw Error('Введите корректный email.');
+ const keys=[...new Set([address,v4EmailKey(address)])];
+ const collection=db.collection('users');
+ const query=keys.length===1?collection.where('email','==',keys[0]):collection.where('email','in',keys);
+ const snap=await query.limit(3).get({source:'server'});
+ if(snap.empty)throw Error('Аккаунт не найден. Проверьте точное написание почты, с которой человек зарегистрировался в SENIM.');
+ if(snap.size!==1)throw Error('Обнаружено несколько аккаунтов. Доступ не изменён. Проверьте адрес регистрации.');
+ const d=snap.docs[0],u=d.data();
+ if(!/^[A-Za-z0-9_-]{1,128}$/.test(d.id)||!['client','specialist'].includes(u?.role)||v4EmailKey(u.email)!==v4EmailKey(address))throw Error('Не удалось подтвердить аккаунт. Доступ не изменён.');
+ return {uid:d.id,email:u.email,name:String(u.name||'').trim()||'Без имени',role:u.role,professional:jTariffAccess(u)};
+}
+function v4MembershipStatus(info){
+ if(info.professional)return 'Расширенный доступ включён в профессиональный тариф.';
+ const d=info.membership;
+ if(!v4Live(d))return d?'Подписка Space неактивна.':'Подписка Space ещё не оформлена.';
+ return 'Space: '+(V4_PLANS[d.plan]?.label||'активная подписка')+(d.expiresAt?' · до '+jDate(d.expiresAt):' · бессрочно');
+}
+function v4ShowAccount(info,prefix='Аккаунт найден'){
+ if(!v4Selected())return;
+ v4AccountMessage(prefix+': '+info.name+' · '+info.email+' ('+(info.role==='specialist'?'специалист':'клиент')+'). '+v4MembershipStatus(info));
+}
+window.v4FindAccount=async()=>{
+ if(!v4MayManage()||v4AccessBusy)return;
+ const input=v4Address(),el=g('v4-email'),state=J,version=++v4LookupVersion;
+ v4Account=null;v4AccessButtons();
+ if(!v4EmailValid(input)){v4AccountMessage('Введите корректный email.');return;}
+ const current=()=>v4MayManage()&&J===state&&el===g('v4-email')&&input===v4Address()&&version===v4LookupVersion;
+ v4AccountMessage('Ищу аккаунт…');
+ try{
+  const info=await v4FindAccountByEmail(input);
+  if(!current())return;
+  const m=await jRoot(info.uid).collection('memberships').doc('space').get({source:'server'});
+  if(!current())return;
+  v4Account={...info,state,el,input,membership:m.exists?m.data():null};
+  v4ShowAccount(v4Account);
+ }catch(e){if(current()){v4Account=null;v4AccountMessage(e?.code==='permission-denied'?'Нет прав на поиск аккаунтов. Войдите в кабинет администратора.':e.message||'Не удалось найти аккаунт.');}}
+ finally{if(current())v4AccessButtons();}
+};
+async function v4CheckResolved(a){
+ const found=await v4FindAccountByEmail(a.input);
+ if(!v4Selected()||v4Account!==a||found.uid!==a.uid||found.email!==a.email)throw Error('Аккаунт изменился. Найдите участника заново.');
+}
+function v4CheckInTransaction(snap,a){
+ if(!snap.exists||snap.data().email!==a.email||!['client','specialist'].includes(snap.data().role))throw Error('Данные аккаунта изменились. Найдите участника заново.');
+}
+window.v4Grant=async()=>{
+ const a=v4Selected();if(!a||v4AccessBusy)return;
+ const uid=a.uid,kind=g('v4-plan')?.value,pid=g('v4-program')?.value,raw=g('v4-amount')?.value,amount=Number(raw),plan=V4_PLANS[kind];
+ if(!plan||raw===''||!Number.isSafeInteger(amount)||amount<0){v4AccountMessage('Проверьте тип покупки и фактически полученную сумму.');return;}
+ const single=['single','license'].includes(kind);
+ if(single&&!J.library?.[pid]?.program){v4AccountMessage('Выберите опубликованную программу.');return;}
+ const product=single?(J_LIBRARY.find(p=>p.id===pid)?.title||pid)+' · '+plan.label:plan.label;
+ if(!confirm('Подтвердить доступ для '+a.name+' ('+a.email+')?\n'+product+'\nПолучено: '+amount.toLocaleString('ru-RU')+' ₸.'))return;
+ v4AccessBusy=true;v4AccessButtons();
+ try{
+  await v4CheckResolved(a);
+  const uref=db.collection('users').doc(uid),ref=single?jRoot(uid).collection('grants').doc(pid):jRoot(uid).collection('memberships').doc('space'),sale=db.collection('journeySales').doc();
+  const data=await db.runTransaction(async t=>{
+   const u=await t.get(uref),old=await t.get(ref);v4CheckInTransaction(u,a);
+   const d=old.exists?old.data():null;
+   if(d?.active===true&&d.expiresAt==null)throw Error('У пользователя уже есть бессрочный доступ.');
+   const ms=Math.max(Date.now(),d?.active===true?(firestoreDate(d.expiresAt)?.getTime()||0):0);
+   const expiresAt=firebase.firestore.Timestamp.fromMillis(ms+plan.days*86400000);
+   const next={active:true,expiresAt,updatedAt:jNow(),...(!single?{plan:kind}:{})};
+   t.set(ref,next);t.set(sale,{uid,kind,amount,recordedAt:jNow(),...(single?{programId:pid}:{})});return next;
+  });
+  if(v4Selected()===a){if(!single)a.membership=data;if(g('v4-amount'))g('v4-amount').value='';v4ShowAccount(a,'Доступ выдан · до '+jDate(data.expiresAt));jMsg('Доступ выдан, поступление записано.');}
+ }catch(e){if(v4Selected()===a)v4AccountMessage(e.message||'Не удалось активировать доступ.');}
+ finally{v4AccessBusy=false;v4AccessButtons();}
+};
+window.v4Revoke=async()=>{
+ const a=v4Selected();if(!a||v4AccessBusy)return;
+ const uid=a.uid,kind=g('v4-plan')?.value,pid=g('v4-program')?.value;if(!V4_PLANS[kind])return;
+ const single=['single','license'].includes(kind);
+ if(single&&!J.library?.[pid]?.program){v4AccountMessage('Выберите опубликованную программу.');return;}
+ const title=single?(J_LIBRARY.find(p=>p.id===pid)?.title||pid):'Подписка Space';
+ if(!confirm('Отозвать доступ «'+title+'» для '+a.name+' ('+a.email+')? Личные записи и ответы сохранятся.'))return;
+ v4AccessBusy=true;v4AccessButtons();
+ try{
+  await v4CheckResolved(a);
+  const uref=db.collection('users').doc(uid),ref=single?jRoot(uid).collection('grants').doc(pid):jRoot(uid).collection('memberships').doc('space');
+  await db.runTransaction(async t=>{const u=await t.get(uref),d=await t.get(ref);v4CheckInTransaction(u,a);if(!d.exists)throw Error('Доступ не найден.');if(!d.data().active)throw Error('Доступ уже неактивен.');t.update(ref,{active:false,updatedAt:jNow()});});
+  if(v4Selected()===a){if(!single)a.membership={...a.membership,active:false};v4ShowAccount(a,'Доступ отозван');jMsg('Доступ отозван.');}
+ }catch(e){if(v4Selected()===a)v4AccountMessage(e.message||'Не удалось отозвать доступ.');}
+ finally{v4AccessBusy=false;v4AccessButtons();}
+};
+
 window.v4Moderate=async()=>{if(!v4Own()||!jAdmin())return;try{const snap=await db.collection('journeyExpertDrafts').limit(100).get();if(!v4Own()||!g('v4-moderate'))return;g('v4-moderate').innerHTML=snap.docs.filter(d=>/^[-A-Za-z0-9_]+$/.test(d.id)).map(d=>{const p=d.data();return `<section class="j-card"><h4>${jEsc(p.name)} · ${jEsc(p.direction)}</h4><p>${jEsc(p.bio)}</p><p>${jEsc(p.price)}</p>${jBtn('Опубликовать',`window.v4Publish('${d.id}')`)}${jBtn('Снять',`window.v4RemoveExpert('${d.id}')`,true)}</section>`;}).join('')||'<p>Нет черновиков</p>';}catch(e){jMsg(e.message);}};
 window.v4Publish=async uid=>{if(!v4Own()||!jAdmin()||!/^[-A-Za-z0-9_]+$/.test(uid))return;try{const [p,u]=await Promise.all([db.collection('journeyExpertDrafts').doc(uid).get(),db.collection('users').doc(uid).get()]);if(!p.exists||!u.exists||!jTariffAccess(u.data())||p.data().code!==u.data().code)throw Error('Проверьте действующий тариф и код специалиста');if(!confirm('Опубликовать этот профиль в открытом каталоге?'))return;await db.collection('journeyExpertDirectory').doc(uid).set({...p.data(),updatedAt:jNow()});jMsg('Профиль опубликован');}catch(e){jMsg(e.message);}};
 window.v4RemoveExpert=async uid=>{if(!v4Own()||!jAdmin()||!/^[-A-Za-z0-9_]+$/.test(uid)||!confirm('Снять профиль?'))return;try{await db.collection('journeyExpertDirectory').doc(uid).delete();jMsg('Профиль снят');}catch(e){jMsg(e.message);}};
