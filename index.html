@@ -1459,6 +1459,42 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
 .ts-price-card .ts-button:focus-visible,.ts-nav-tariffs:focus-visible,.ts-coach-offer .ts-button:focus-visible{outline:3px solid #94776b;outline-offset:3px}
 @media(max-width:850px){.ts-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ts-price-grid,.ts-other-options,.ts-coach-benefits{grid-template-columns:1fr}.ts-credential-grid{grid-template-columns:1fr}.ts-coach-stats{gap:6px}.ts-coach-stats>div{padding:12px 8px}.ts-coach-profile,.ts-compare,.ts-coach-offer{padding:18px}.ts-price-card{padding:20px}.ts-compare table{font-size:12px;min-width:360px}.ts-compare td,.ts-compare th{padding:10px 7px}.ts-coach-offer .ts-button{width:100%}}
+</style><style id="senim-public-button-contrast">
+/* Public CTAs: override the generic login-screen link color, including visited links. */
+#s-login .ts-landing .ts-button:not(.alt),
+#s-login .ts-landing a.ts-button:not(.alt):link,
+#s-login .ts-landing a.ts-button:not(.alt):visited {
+  color:#ffffff!important;
+  background:#526e58!important;
+  border-color:#526e58!important;
+  font-weight:700!important;
+  -webkit-text-fill-color:#ffffff;
+  text-decoration:none!important;
+  text-shadow:none;
+  box-shadow:0 5px 12px rgba(56,82,61,.17);
+  transition:background .18s ease,box-shadow .18s ease;
+}
+#s-login .ts-landing .ts-price-card .ts-button:not(.alt),
+#s-login .ts-landing .ts-other-options .ts-button:not(.alt),
+#s-login .ts-landing .ts-coach-offer .ts-button:not(.alt) {
+  font-size:15px!important;
+  min-height:46px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+#s-login .ts-landing .ts-button:not(.alt):hover,
+#s-login .ts-landing .ts-button:not(.alt):focus-visible {
+  color:#ffffff!important;
+  background:#435f49!important;
+  border-color:#435f49!important;
+  box-shadow:0 7px 16px rgba(56,82,61,.25);
+}
+#s-login .ts-landing .ts-button:not(.alt):focus-visible {
+  outline:3px solid #bda183;
+  outline-offset:3px;
+}
+#s-login .ts-landing .ts-button:not(.alt):active {background:#39543f!important}
 </style></head>
 <body>
 <!-- BUILD: DASHBOARD-CLIENT-TABLE-CALENDAR-DATE-FIX-2026-08-29 -->
