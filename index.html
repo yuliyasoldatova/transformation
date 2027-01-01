@@ -1495,6 +1495,12 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
   outline-offset:3px;
 }
 #s-login .ts-landing .ts-button:not(.alt):active {background:#39543f!important}
+</style><style id="senim-personal-tools-style">
+.pt-section-title{font-family:'Cormorant Garamond',serif;font-size:31px;color:var(--text);font-weight:600;margin:0 0 5px}.pt-work-heading{margin-top:32px}
+.pt-page{max-width:1000px}.pt-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.pt-tabs button{font:600 14px Jost,sans-serif;background:#f6f0e9;color:#65574f;border:1px solid #d8c9ba;padding:12px 18px;border-radius:12px;cursor:pointer}.pt-tabs button.active{background:#526e58;color:white;border-color:#526e58;box-shadow:0 4px 12px rgba(56,82,61,.16)}
+.pt-card{padding:22px;background:var(--surface,#fcfaf7);border:1px solid var(--border,#e0d4c9);border-radius:18px;margin:15px 0;box-shadow:0 3px 10px rgba(75,63,49,.05)}
+.pt-card h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;margin:0 0 10px}.pt-card p{line-height:1.55;margin:8px 0;color:var(--text2)}.pt-label{display:block;font-size:13px;font-weight:600;margin:12px 0}.pt-label .finp{width:100%;display:block;margin-top:7px}.pt-area{display:grid;grid-template-columns:minmax(130px,1fr) minmax(120px,190px) 38px;align-items:center;gap:9px;padding:13px 0;border-bottom:1px solid var(--border)}.pt-area .finp{width:100%;min-width:0}.pt-range{display:flex;gap:8px;align-items:center}.pt-range input{width:100%;min-width:0;accent-color:#526e58}.pt-range strong{color:#526e58;white-space:nowrap;font-size:13px}.pt-area-note{grid-column:1/-1}.pt-main{width:100%;min-height:46px;margin-top:12px;font-weight:700!important;color:#fff!important;background:#526e58!important}.pt-main:disabled{opacity:.55;cursor:wait}#pt-status{min-height:18px;font-size:14px;color:#526e58;font-weight:600}.pt-history{border:1px solid var(--border);border-radius:12px;margin:12px 0;background:var(--bg);padding:14px}.pt-history summary{cursor:pointer;font-weight:600;color:var(--text)}.pt-history summary small{display:block;font-size:11px;font-weight:400;margin:4px 0;color:var(--text2)}.pt-history>div{padding-top:12px}.pt-history li{line-height:1.5;margin:4px 0}.pt-card .svg-chart-wrap{max-width:100%;overflow:auto}
+@media(max-width:520px){.pt-tabs button{flex:1;padding:10px 8px;font-size:12px}.pt-card{padding:16px}.pt-area{grid-template-columns:1fr 36px}.pt-area>input:first-child{grid-column:1/-1}.pt-range{grid-column:1}.pt-area-note{grid-column:1/-1}}
 </style></head>
 <body>
 <!-- BUILD: DASHBOARD-CLIENT-TABLE-CALENDAR-DATE-FIX-2026-08-29 -->
@@ -1630,6 +1636,7 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
       </div>
     </div>
     <button type="button" class="senim-new-diary" onclick="window.openSenimDiary()"><span class="mark" aria-hidden="true">♧</span><span><strong>365 встреч с собой</strong><small>SENIM 365 · личный дневник и дерево роста</small></span><span class="arrow" aria-hidden="true">›</span></button><button class="senim-new-diary" onclick="window.openSenimDiscoveries()" type="button"><span class="mark" aria-hidden="true">✧</span><span><strong>365 открытий</strong><small>Новые знания · мини-квесты · прогресс</small></span><span class="arrow" aria-hidden="true">›</span></button>
+    <button type="button" class="senim-new-diary" onclick="window.specNavTo('tools',document.querySelector('[data-spec-nav=tools]'))"><span class="mark" aria-hidden="true">◎</span><span><strong>Мои инструменты</strong><small>Колесо сфер · личная динамика · практики</small></span><span class="arrow" aria-hidden="true">›</span></button>
     <div id="rhythm-dash"></div>
     <div id="trial-banner" class="trial-banner">
       <div class="trial-banner-copy"><strong id="trial-banner-title">Пробный период заканчивается</strong><span id="trial-banner-text"></span></div>
@@ -1908,7 +1915,7 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
 
 <!-- DIAG RESULT -->
 <div id="s-result" class="screen">
-  <div class="topbar"><div class="topbar-back" onclick="showS('s-profile')">←</div><div class="topbar-title">Итог диагностики</div><div style="width:36px"></div></div>
+  <div class="topbar"><div class="topbar-back" onclick="window.exitDiag()">←</div><div class="topbar-title">Итог диагностики</div><div style="width:36px"></div></div>
   <div class="pp">
     <div class="sumcard"><div class="sumt" id="rcn"></div><div class="suma" id="ra"></div><div class="sumrl">Рекомендации</div><div id="rr"></div></div>
     <div class="fc"><div class="fl3">Ключевой фокус</div><div class="ft" id="rf"></div></div>
@@ -1934,17 +1941,20 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
 <div id="s-tools-hub" class="screen">
   <div class="topbar"><div class="topbar-title">Инструменты</div></div>
   <div class="pp spec-page">
-    <div class="spec-page-head"><div><div class="spec-eyebrow">Встроенные инструменты</div><h1 class="spec-page-title">Инструменты</h1><div class="spec-page-sub">Диагностики и повторные замеры для более глубокой и системной работы с клиентом.</div></div></div>
+    <div class="spec-page-head"><div><div class="spec-eyebrow">Встроенные инструменты</div><h1 class="spec-page-title">Инструменты</h1><div class="spec-page-sub">Личные практики и профессиональные инструменты в одном месте.</div></div></div><div class="spec-page-head"><div><h2 class="pt-section-title">Для себя</h2><div class="spec-page-sub">Личные практики, замеры и история изменений. Не связаны с клиентскими карточками.</div></div></div><div class="spec-tools-grid"><article class="spec-tool-tile sage"><div class="spec-tool-icon">◎</div><div><h3>Моё колесо сфер</h3><p>Оцените баланс жизни, сохраните результат и сравните с прошлым замером.</p></div><button onclick="window.ptOpen('wheel')">Заполнить для себя →</button></article><article class="spec-tool-tile rose"><div class="spec-tool-icon">↗</div><div><h3>Моя динамика</h3><p>Отмечайте личное состояние по важным показателям и смотрите изменения.</p></div><button onclick="window.ptOpen('state')">Сделать замер →</button></article><article class="spec-tool-tile cream"><div class="spec-tool-icon">✦</div><div><h3>Чакровая практика</h3><p>Пройдите практику с метафорическими картами и сохраните свои наблюдения.</p></div><button onclick="window.ptOpen('chakra')">Пройти для себя →</button></article><article class="spec-tool-tile sand"><div class="spec-tool-icon">◇</div><div><h3>Мои энергии и карта гармонии</h3><p>Персональные подсказки по дате рождения и личные практики.</p></div><button onclick="window.journeyOpen('harmony')">Открыть карту →</button></article></div><div class="spec-page-head pt-work-heading"><div><h2 class="pt-section-title">Для работы с клиентами</h2><div class="spec-page-sub">Инструменты, результаты которых сохраняются в карточке выбранного клиента.</div></div></div>
     <div class="spec-tools-grid">
       <article class="spec-tool-tile sage"><div class="spec-tool-icon">◎</div><div><h3>Колесо сфер</h3><p>Снимок состояния по важным сферам и сравнение повторных замеров.</p></div><button onclick="window.specNavTo('clients',document.querySelector('[data-spec-nav=clients]'))">Выбрать клиента →</button></article>
       <article class="spec-tool-tile rose"><div class="spec-tool-icon">↗</div><div><h3>Динамика состояния</h3><p>Индивидуальные показатели 0–10, этапы и изменения между сессиями.</p></div><button onclick="window.specNavTo('clients',document.querySelector('[data-spec-nav=clients]'))">Выбрать клиента →</button></article>
       <article class="spec-tool-tile sand"><div class="spec-tool-icon">◇</div><div><h3>Матрица судьбы</h3><p>Классический расчёт и расширенный вариант с семейными данными.</p></div><button onclick="window.specNavTo('clients',document.querySelector('[data-spec-nav=clients]'))">Открыть в карточке →</button></article>
       <article class="spec-tool-tile cream"><div class="spec-tool-icon">✦</div><div><h3>Чакровая диагностика</h3><p>Авторская диагностическая практика с вопросами, картами и рекомендациями.</p></div><button onclick="window.specNavTo('clients',document.querySelector('[data-spec-nav=clients]'))">Выбрать клиента →</button></article>
     </div>
-    <div class="spec-tools-note"><span>В SENIM инструмент всегда связан с конкретным клиентом — результаты сохраняются в его пути и доступны в динамике.</span></div>
+    <div class="spec-tools-note"><span>Личные замеры доступны только в вашем личном пространстве. Рабочие замеры открывайте из карточки клиента.</span></div>
   </div>
 </div>
 
+<div id="s-personal-tools" class="screen">
+<div class="topbar"><div class="topbar-back" onclick="window.specNavTo('tools',document.querySelector('[data-spec-nav=tools]'))">←</div><div class="topbar-title">Мои инструменты</div></div>
+<div class="pp spec-page pt-page"><div class="spec-page-head"><div><h1 class="spec-page-title">Мои инструменты</h1><div class="spec-page-sub">Личные записи не входят в клиентские сессии и учёт практики.</div></div><button class="spec-ghost-btn" onclick="window.specNavTo('tools',document.querySelector('[data-spec-nav=tools]'))">Все инструменты</button></div><div id="pt-tabs" class="pt-tabs"><button data-pt-mode="wheel" onclick="window.ptOpen('wheel')">Колесо сфер</button><button data-pt-mode="state" onclick="window.ptOpen('state')">Динамика состояния</button><button data-pt-mode="chakra" onclick="window.ptOpen('chakra')">Чакровая практика</button></div><div id="pt-status" role="status" aria-live="polite"></div><div id="pt-body"></div></div></div>
 <!-- PROFILE PAGE -->
 <div id="s-ppage" class="screen">
   <div class="topbar"><div class="topbar-title">Профиль</div></div>
@@ -4600,14 +4610,14 @@ async function setSpecialistAccess(uid,action){
 }
 
 // ===== NAVIGATION =====
-const SPECIALIST_SHELL_SCREENS=['s-dash','s-clients','s-sessions','s-practice','s-calendar','s-tools-hub','s-ppage','s-profile','s-sessdet','s-projects'];
+const SPECIALIST_SHELL_SCREENS=['s-dash','s-clients','s-sessions','s-practice','s-calendar','s-tools-hub','s-personal-tools','s-ppage','s-profile','s-sessdet','s-projects'];
 function specialistNavKeyForScreen(id){
   if(id==='s-dash') return 'dash';
   if(id==='s-clients'||id==='s-profile') return 'clients';
   if(id==='s-sessions'||id==='s-sessdet') return 'sessions';
   if(id==='s-practice') return 'practice';
   if(id==='s-calendar') return 'calendar';
-  if(id==='s-tools-hub') return 'tools';
+  if(id==='s-tools-hub'||id==='s-personal-tools') return 'tools';
   if(id==='s-ppage') return 'profile';
   if(id==='s-projects') return 'projects';
   return '';
@@ -6503,7 +6513,8 @@ const RCS=[
 ];
 const FOC=['Восстановление контакта с телом','Разрешить себе чувствовать','Двигаться из силы, не из страха','Открыть сердце — начиная с себя','Найти и использовать свой голос','Доверять внутреннему знанию','Соединиться с чем-то большим'];
 
-function startDiag() {
+function startDiag(personal=false) {
+  if(personal&&!ptOwn(CU?.uid))return;
   if(CU?.role==='specialist'&&CU?.isAdmin!==true&&!specialistAccessInfo(CU).allowed){
     showSpecialistAccessGate(specialistAccessInfo(CU));
     return;
@@ -6518,8 +6529,8 @@ function startDiag() {
     const ai=dk.indexOf(pool[idx]);used[dn].push(ai);
     return{...pool[idx],dn,imgIdx:ai%50,gr:TH[dn].g};
   });
-  diagState={k,ch,cards,notes:Array(8).fill(''),step:0,rev:false};
-  const prev=CU?.role==='client'?'s-cv':'s-profile';
+  diagState={k,ch,cards,notes:Array(8).fill(''),step:0,rev:false,...(personal?{personalUid:CU.uid,personalRecordId:ptNewId(CU.uid)}:{})};
+  const prev=personal?'s-personal-tools':CU?.role==='client'?'s-cv':'s-profile';
   screenHistory.push(prev);
   // Show chakra info first
   showChakraInfo(ch);
@@ -6576,8 +6587,8 @@ function rDStep() {
   // Show/hide note fields based on role
   const noteLabel=g('dn-label');
   const specBlock=g('spec-note-block');
-  if(CU?.role==='client') {
-    if(noteLabel) noteLabel.textContent='Заметки';
+  if(CU?.role==='client'||diagState.personalUid) {
+    if(noteLabel) noteLabel.textContent=diagState.personalUid?'Мои заметки':'Заметки';
     if(specBlock) specBlock.style.display='none';
   } else {
     if(noteLabel) noteLabel.textContent='Заметки клиента';
@@ -6631,6 +6642,7 @@ function dPrev(){
 }
 function exitDiag(){
   if(confirm('Выйти из диагностики?')){
+    if(diagState?.personalUid){diagState=null;window.ptOpen('chakra');return;}
     const dest=CU?.role==='client'?'s-cv':'s-profile';
     showS(dest);
   }
@@ -6644,6 +6656,7 @@ function finDiag() {
   const fc=chakraRec.foc;
   diagState.result={k,ch:{n:ch.n,s:ch.s,q:ch.q},cn:ch.n,a,rc,fc,cards,notes};
   showS('s-result');
+  const saveBtn=g('btn-save-result');if(saveBtn){saveBtn.textContent=diagState.personalUid?'Сохранить личный результат':'Сохранить как сессию';saveBtn.disabled=false;}
   const rcn=g('rcn');if(rcn)rcn.textContent=ch.n+' · Итог';
   const ra=g('ra');if(ra)ra.textContent=a;
   const rf=g('rf');if(rf)rf.textContent=fc;
@@ -6657,13 +6670,14 @@ function finDiag() {
         <div><div style="font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:1px">Шаг ${i+1}</div>
         <div style="font-size:12px;font-weight:600">${diagState.ch.q[i]}</div></div>
       </div>
-      ${notes[i]?`<div style="font-size:13px;color:var(--text2);font-style:italic">📝 ${notes[i]}</div>`:''}
+      ${notes[i]?`<div style="font-size:13px;color:var(--text2);font-style:italic">📝 ${escHTML(notes[i])}</div>`:''}
     </div>`;
   }).join('');
 }
 
 async function saveResult() {
-  if(!diagState.result)return;
+  if(!diagState?.result)return;
+  if(diagState.personalUid)return ptSaveDiag(diagState);
   const r=diagState.result;
   let clientId=CID, clientUid=null, specialistId=CU.uid;
   if(CU.role==='client'){
@@ -6701,6 +6715,100 @@ async function saveResult() {
     setTimeout(()=>showS(CU.role==='client'?'s-cv':'s-profile'),1000);
   } catch(e){toast('Ошибка: '+e.message);}
 }
+
+// Personal tools: isolate self-assessments from client records and practice hours.
+// Reuse owner-only journeyUsers/{uid}/bookNotes (existing verified-member rules).
+const PT_PREFIX='personal-tool-';
+let ptState=null;
+function ptOwn(uid){return !!uid&&CU?.role==='specialist'&&CU.uid===uid&&auth.currentUser?.uid===uid&&auth.currentUser?.emailVerified===true;}
+function ptCollection(uid){return db.collection('journeyUsers').doc(uid).collection('bookNotes');}
+function ptNewId(uid){return PT_PREFIX+ptCollection(uid).doc().id;}
+function ptDate(v){const ms=fsMillis(v);return ms?new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'—';}
+function ptMsg(v){const el=g('pt-status');if(el)el.textContent=v;}
+function ptText(v,n=120){return String(v??'').trim().slice(0,n);}
+function ptId(v){return typeof v==='string'&&/^personal-tool-[A-Za-z0-9]{10,40}$/.test(v);}
+function ptAreas(raw,kind){const min=kind==='wheel'?1:0;return (Array.isArray(raw)?raw:[]).slice(0,kind==='wheel'?12:5).map(a=>({name:ptText(a.name,70),score:Math.max(min,Math.min(10,Math.round(Number(a.score)||min))),note:ptText(a.note,220)})).filter(a=>a.name);}
+function ptRead(doc){try{if(!ptId(doc.id))return null;const d=doc.data();const x=JSON.parse(d.text);if(x.v!==1||!['wheel','state','chakra'].includes(x.kind))return null;return {...x,id:doc.id,createdAt:d.createdAt,title:ptText(d.title,160),areas:ptAreas(x.areas,x.kind),recommendations:Array.isArray(x.recommendations)?x.recommendations.slice(0,10).map(t=>ptText(t,600)):[],answers:Array.isArray(x.answers)?x.answers.slice(0,8).filter(a=>a&&typeof a==='object').map(a=>({question:ptText(a.question,350),answer:ptText(a.answer,500)})):[]};}catch(e){return null;}}
+function ptReady(s){return !!s&&s===ptState&&ptOwn(s.uid)&&g('s-personal-tools')?.classList.contains('active');}
+function ptSameAreas(a,b){return a.length===b.length&&a.every(x=>b.some(y=>y.name.toLowerCase()===x.name.toLowerCase()));}
+function ptInitForm(s){
+ const previous=s.items.filter(x=>x.kind===s.mode).at(-1);
+ s.form={title:previous?.title||(s.mode==='wheel'?'Колесо сфер':'Динамика состояния'),areas:(previous?.areas?.length?previous.areas.map(a=>a.name):(s.mode==='wheel'?DEFAULT_WHEEL_AREAS:DEFAULT_DYNAMIC_METRICS)).map(name=>({name,score:5,note:''})),note:'',id:ptNewId(s.uid)};
+}
+function ptFormHTML(s){
+ const f=s.form, wheel=s.mode==='wheel',min=wheel?1:0;
+ return '<section class="pt-card"><h3>Новый замер</h3><p>Оцени своё состояние сегодня. Можно изменить названия '+(wheel?'сфер (4–12)':'показателей (3–5)')+' и добавить заметки.</p><label class="pt-label">Название замера<input class="finp" maxlength="120" value="'+escHTML(f.title)+'" oninput="window.ptField(\'title\',this.value)"></label><div id="pt-areas">'+f.areas.map((a,i)=>'<div class="pt-area"><input class="finp" aria-label="Название '+(wheel?'сферы':'показателя')+' '+(i+1)+'" maxlength="70" value="'+escHTML(a.name)+'" oninput="window.ptArea('+i+',\'name\',this.value)" placeholder="Название"><div class="pt-range"><input aria-label="Оценка '+(i+1)+'" type="range" min="'+min+'" max="10" value="'+a.score+'" step="1" oninput="window.ptArea('+i+',\'score\',this.value)"><strong id="pt-score-'+i+'">'+a.score+'/10</strong></div><button type="button" class="bo" aria-label="Удалить строку '+(i+1)+'" onclick="window.ptRemove('+i+')">×</button><input class="finp pt-area-note" placeholder="Комментарий (необязательно)" aria-label="Комментарий '+(i+1)+'" maxlength="220" value="'+escHTML(a.note)+'" oninput="window.ptArea('+i+',\'note\',this.value)"></div>').join('')+'</div><button class="bo" type="button" onclick="window.ptAdd()">＋ '+(wheel?'Добавить сферу':'Добавить показатель')+'</button><label class="pt-label" style="margin-top:16px">Что замечаю и что хочу изменить<textarea class="finp" maxlength="1200" rows="3" oninput="window.ptField(\'note\',this.value)">'+escHTML(f.note)+'</textarea></label><button type="button" id="pt-save" class="bf pt-main" onclick="window.ptSave()">Сохранить личный замер</button></section>';
+}
+function ptHistoryHTML(s){
+ const rows=s.items.filter(x=>x.kind===s.mode),last=rows.at(-1),prev=rows.at(-2);
+ if(!last)return '<section class="pt-card"><h3>Моя история</h3><p>Здесь появятся личные результаты после первого сохранения.</p></section>';
+ let chart='';
+ if(s.mode==='wheel'&&last.areas.length>=4){
+  const match=prev&&ptSameAreas(last.areas,prev.areas);
+  chart=radarSvg(last.areas,match?prev.areas:[])+'<p>Средняя оценка: <strong>'+scoreAvg(last.areas).toFixed(1)+'/10</strong>'+(match?' · предыдущая: '+scoreAvg(prev.areas).toFixed(1)+'/10':'')+'</p>'+(!match&&prev?'<p>Состав сфер изменился, поэтому показываем последнее колесо отдельно.</p>':'');
+ }else if(s.mode==='state'&&last.areas.length>=3){
+  const comparable=rows.filter(r=>ptSameAreas(r.areas,last.areas)).slice(-12);
+  chart=dynamicChartSvg(comparable.map(r=>({ratings:r.areas.map(a=>({id:a.name,name:a.name,score:a.score}))})),last.areas.map(a=>({id:a.name,name:a.name})))+'<p>Сравниваются замеры с одинаковым набором показателей.</p>';
+ }
+ const details=rows.slice().reverse().map(r=>'<details class="pt-history"><summary><span>'+escHTML(r.title)+'</span><small>'+ptDate(r.createdAt)+'</small></summary><div>'+((r.kind==='chakra')?'<p><strong>Фокус:</strong> '+escHTML(r.focus||'')+'</p><p>'+escHTML(r.summary||'')+'</p><ul>'+((r.recommendations||[]).map(t=>'<li>'+escHTML(t)+'</li>').join(''))+'</ul>'+((r.answers||[]).map(a=>'<p><strong>'+escHTML(a.question)+'</strong><br>'+escHTML(a.answer||'—')+'</p>').join('')):r.areas.map(a=>'<p><strong>'+escHTML(a.name)+'</strong> · '+a.score+'/10'+(a.note?'<br>'+escHTML(a.note):'')+'</p>').join('')+(r.note?'<p><strong>Мои наблюдения:</strong> '+escHTML(r.note)+'</p>':''))+'<button type="button" class="bo" onclick="window.ptDelete(\''+r.id+'\')">Удалить результат</button></div></details>').join('');
+ return '<section class="pt-card"><h3>Моя история · '+rows.length+'</h3>'+chart+details+'</section>';
+}
+function ptRender(s){
+ if(!ptReady(s))return;
+ const host=g('pt-body');
+ host.innerHTML=s.mode==='chakra'?'<section class="pt-card"><h3>Чакровая практика для себя</h3><p>Метафорические карты, вопросы и рекомендации для саморефлексии. Это символическая практика, не медицинская или психологическая диагностика.</p><button class="bf pt-main" onclick="window.ptStartChakra()">Начать личную практику</button></section>'+ptHistoryHTML(s):ptFormHTML(s)+ptHistoryHTML(s);
+ g('pt-tabs')?.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.ptMode===s.mode);b.setAttribute('aria-pressed',String(b.dataset.ptMode===s.mode));});
+}
+async function ptReload(s,reset=false){
+ const snap=await ptCollection(s.uid).orderBy(firebase.firestore.FieldPath.documentId()).startAt(PT_PREFIX).endAt(PT_PREFIX+'\uf8ff').get();
+ if(!ptReady(s))return false;
+ s.items=snap.docs.map(ptRead).filter(Boolean).sort((a,b)=>fsMillis(a.createdAt)-fsMillis(b.createdAt));
+ if(reset||!s.form)ptInitForm(s);ptRender(s);return true;
+}
+window.ptOpen=async function(mode='wheel'){
+ const uid=CU?.uid;if(!ptOwn(uid)){toast('Войдите как специалист и подтвердите почту');return;}
+ if(!['wheel','state','chakra'].includes(mode))mode='wheel';
+ if(ptState?.saving){toast('Дождитесь сохранения замера');return;}
+ const s=ptState={uid,mode,items:[],form:null,saving:false};
+ showS('s-personal-tools');g('pt-body').innerHTML='<section class="pt-card">Загружаем личную историю…</section>';ptMsg('');
+ try{await ptReload(s,true);}catch(e){if(ptReady(s)){g('pt-body').innerHTML='<section class="pt-card"><p>Не удалось загрузить личную историю. Проверьте интернет и повторите попытку.</p><button class="bf" onclick="window.ptOpen(\''+mode+'\')">Повторить</button></section>';}}
+};
+window.ptField=(k,v)=>{const s=ptState;if(ptReady(s)&&s.form&&!s.saving&&['title','note'].includes(k))s.form[k]=v;};
+window.ptArea=(i,k,v)=>{const s=ptState;if(!ptReady(s)||!s.form?.areas[i]||s.saving||!['name','score','note'].includes(k))return;s.form.areas[i][k]=k==='score'?Number(v):v;if(k==='score')g('pt-score-'+i).textContent=v+'/10';};
+window.ptAdd=()=>{const s=ptState;if(!ptReady(s)||s.saving||!s.form)return;const max=s.mode==='wheel'?12:5;if(s.form.areas.length>=max)return ptMsg('Максимум '+max+' строк');s.form.areas.push({name:'',score:5,note:''});ptRender(s);};
+window.ptRemove=i=>{const s=ptState;if(!ptReady(s)||s.saving||!s.form)return;const min=s.mode==='wheel'?4:3;if(s.form.areas.length<=min)return ptMsg('Оставьте минимум '+min+' строки');s.form.areas.splice(i,1);ptRender(s);};
+async function ptWrite(uid,id,title,payload){
+ if(!ptOwn(uid)||!ptId(id))throw Error('account changed');
+ const text=JSON.stringify({v:1,...payload});if(text.length>11500)throw Error('too long');
+ await ptCollection(uid).doc(id).set({category:'energies',title:ptText(title,160),text,favorite:false,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+}
+window.ptSave=async()=>{
+ const s=ptState;if(!ptReady(s)||!s.form||s.mode==='chakra'||s.saving)return;
+ const f=s.form,areas=ptAreas(f.areas,s.mode),min=s.mode==='wheel'?4:3;
+ if(areas.length<min||areas.length!==f.areas.length||new Set(areas.map(a=>a.name.toLowerCase())).size!==areas.length){ptMsg('Заполните все названия, без повторов. Минимум '+min+' строки.');return;}
+ s.saving=true;const btn=g('pt-save');if(btn){btn.disabled=true;btn.textContent='Сохраняю…';}ptMsg('');
+ try{
+  await ptWrite(s.uid,f.id,ptText(f.title)||'Личный замер',{kind:s.mode,areas,note:ptText(f.note,1200)});
+  if(!ptReady(s))return;
+  // Never invite a duplicate save after a successful write, even if refreshing history fails.
+  s.form=null;g('pt-body').innerHTML='<section class="pt-card"><p>✓ Замер сохранён.</p><button class="bf" onclick="window.ptOpen(\''+s.mode+'\')">Обновить историю</button></section>';
+  try{await ptReload(s,true);ptMsg('✓ Личный замер сохранён');}catch(e){ptMsg('Замер сохранён. Обновите историю.');}
+ }catch(e){if(ptReady(s))ptMsg(e?.message==='too long'?'Сократите комментарии.':'Не удалось сохранить. Ваши ответы остаются на экране — попробуйте ещё раз.');}
+ finally{s.saving=false;if(ptReady(s)&&g('pt-save')){g('pt-save').disabled=false;g('pt-save').textContent='Сохранить личный замер';}}
+};
+window.ptDelete=async id=>{const s=ptState;if(!ptReady(s)||!ptId(id)||s.saving||!s.items.some(r=>r.id===id)||!confirm('Удалить этот личный результат?'))return;try{await ptCollection(s.uid).doc(id).delete();if(ptReady(s)){await ptReload(s);ptMsg('Результат удалён');}}catch(e){if(ptReady(s))ptMsg('Не удалось удалить результат.');}};
+window.ptStartChakra=()=>{if(ptOwn(CU?.uid))startDiag(true);};
+async function ptSaveDiag(state){
+ const uid=state.personalUid;if(!ptOwn(uid)||!state.result||state.saving)return;
+ state.saving=true;const btn=g('btn-save-result');if(btn)btn.disabled=true;
+ const r=state.result;
+ try{
+  await ptWrite(uid,state.personalRecordId,'Чакровая практика · '+ptText(r.cn,95),{kind:'chakra',focus:ptText(r.fc,700),summary:ptText(r.a,1200),recommendations:(r.rc||[]).slice(0,10).map(t=>ptText(t,600)),answers:(r.ch?.q||[]).slice(0,8).map((question,i)=>({question:ptText(question,350),answer:ptText(r.notes?.[i],500)}))});
+  if(ptOwn(uid)&&diagState===state){diagState=null;toast('Личная практика сохранена ✦');window.ptOpen('chakra');}
+ }catch(e){if(ptOwn(uid)&&diagState===state)toast(e?.message==='too long'?'Сократите заметки.':'Не удалось сохранить практику. Попробуйте ещё раз.');}
+ finally{state.saving=false;if(btn)btn.disabled=false;}
+}
+auth.onAuthStateChanged(u=>{if(!u||ptState?.uid!==u.uid){ptState=null;const host=g('pt-body');if(host)host.replaceChildren();}if(diagState?.personalUid&&diagState.personalUid!==u?.uid)diagState=null;});
 
 // ===== PROFILE =====
 function publicBookingLink(){
@@ -8019,7 +8127,7 @@ function v4Membership(){
  return `<section class="j-card j-hero"><h2>Тарифы</h2><p>Выбери формат, который подходит именно тебе. Твои записи, отчёты и история сохраняются после окончания доступа.</p>${jPaid()?'<p class="j-tag">Все опубликованные программы для личного прохождения включены в ваш профессиональный тариф.</p>':''}${J.membership?`<p>Подписка: ${v4Live(J.membership)?'активна до '+jDate(J.membership.expiresAt):'неактивна'}</p>`:''}${J_LIBRARY.filter(p=>J.library?.[p.id]?.grant).map(p=>{const d=J.library[p.id].grant;return `<p>${jEsc(p.title)}: ${v4Live(d)?d.expiresAt?'до '+jDate(d.expiresAt):'бессрочно':'доступ завершён'}</p>`;}).join('')}</section><section class="j-card"><h3>Бесплатно</h3><p><b>0 ₸</b> · первые 3 урока каждой опубликованной программы, личная история, книга жизни, навигатор, дневники, базовый персональный гид и краткий «Мой ритм жизни».</p>${jBtn('Выбрать программу',"window.journeyTab('catalog')",true)}</section><section class="j-card"><h3>Что входит в SENIM Expert Space</h3><p>Личное пространство для развития, ежедневных практик и осознанного планирования.</p><div class="rh-table-wrap"><table class="rh-plan-table"><thead><tr><th>Возможности</th><th>Бесплатно<br>0 ₸</th><th>Месяц<br>5 990 ₸</th><th>Год<br>49 900 ₸</th></tr></thead><tbody><tr><td>365 встреч с собой · дневник</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>365 открытий · доступные уроки</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Колесо сфер и доступные личные инструменты</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Опубликованные программы</td><td>Первые 3 урока каждой</td><td>Все уроки</td><td>Все уроки</td></tr><tr><td>Повторные прохождения полных программ</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Книга жизни, личная история, отчёты</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Навигатор, профиль, базовые подсказки и карта гармонии</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Персональный гид</td><td>Базовые функции</td><td>Расширенный доступ</td><td>Расширенный доступ</td></tr><tr><td>Мой ритм жизни · энергии года, месяца и дня</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Краткий обзор и 3 действия дня</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Подробный разбор по 10 сферам, плюсы, риски и баланс</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Задачи года и месяца</td><td>Базовые</td><td>Расширенные</td><td>Расширенные</td></tr><tr><td>10 рекомендаций на день, календарь 12 месяцев</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Свой план, отметки выполнения, рефлексия и архив</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Новые опубликованные платные материалы</td><td>—</td><td>В срок подписки</td><td>В срок подписки</td></tr></tbody></table></div><p class="j-muted">Месячная и годовая подписки дают одинаковые возможности на срок действия. Годовая — 21 980 ₸ экономии (около 31%) по сравнению с 12 месячными платежами. Отдельная программа не включает расширенную прогностику. Личный коучинг включает подписку Space на оплаченный период; доступ активируется специалистом. Оплата подтверждается вручную.</p></section>${mainCards}<details class="j-card"><summary>Другие варианты доступа: 3 месяца и одна программа</summary>${additionalCards}</details><section class="j-card"><h3>Индивидуальный коучинг с Юлией Солдатовой</h3><p><strong>100 000 ₸ в месяц</strong> · контракт 3 месяца · 1 встреча в неделю по 60 минут.</p><p><strong>Юлия Солдатова</strong> — профессиональный коуч, игротерапевт, МАК-терапевт, автор трансформационных игр и основатель SENIM Expert Space.</p><p>Выпускница COACHING.UP University. Диплом об окончании международной программы подготовки профессиональных коучей, аккредитованной по стандартам трёх международных организаций:</p><ul><li><strong>ICF Level 2</strong> — International Coaching Federation</li><li><strong>EMCC Global EQA Senior Practitioner</strong> — European Mentoring and Coaching Council</li><li><strong>AC AADCT</strong> — Association for Coaching</li></ul><p><strong>Master Life Coach</strong> — Transformation Academy, США.</p><p>Коучинг с опорой на профессиональные компетенции и этические принципы ICF.</p><details><summary>О Юлии и её подходе</summary><p>Более 9 лет в сфере самопознания и развития, более 100 проведённых трансформационных игр.</p><h3>Мой подход</h3><p>Мне важно, чтобы человек не просто разобрался в себе, а смог перенести открытия из сессий в реальную жизнь. Мы исследуем то, что действительно важно именно тебе, замечаем привычные сценарии, находим внутренние ресурсы и переводим осознания в конкретные шаги.</p><p>Я не даю готовых ответов и не решаю за тебя, как правильно жить. Я создаю пространство для честного разговора, новых перспектив и самостоятельных решений. При необходимости и с твоего согласия мы можем использовать метафорические карты и авторские инструменты самопознания.</p><p>Мои авторские игры: «Моя аутентичность», «Поток жизни», «Чакровая диагностика».</p></details><h4>Что входит в сопровождение</h4><p><strong>Индивидуальные встречи каждую неделю.</strong> На сессиях мы работаем с твоими актуальными запросами, целями, решениями и тем, что мешает двигаться вперёд. Темп и фокус работы определяем вместе.</p><p><strong>Личный кабинет и история сессий.</strong> В одном пространстве сохраняются проведённые встречи, твои запросы, результаты и доступные тебе конспекты. Можно возвращаться к важным моментам, даже спустя время.</p><p><strong>Инсайты и конкретные действия.</strong> После встреч остаются ключевые открытия, согласованные шаги, рекомендации и темы для дальнейшей работы. Это помогает не терять связь между сессиями.</p><p><strong>Отслеживание динамики.</strong> Ты можешь видеть пройденный путь, возвращаться к исходным целям, замечать изменения в своих мыслях, решениях и действиях, а также отмечать свои достижения.</p><p><strong>Полный доступ к SENIM Expert Space.</strong> Все опубликованные трансформационные программы, расширенный персональный гид, практики с МАК, «Мой ритм жизни» с персональными энергиями года, месяца и дня, дневники, планирование, 365 встреч с собой и 365 открытий — на оплаченный период без отдельной подписки.</p><p><strong>Итоги сотрудничества.</strong> В конце контракта подводим итоги: что изменилось, какие цели удалось реализовать, какие опоры и ресурсы ты открыла. Есть итоговая рефлексия клиента и отчёт специалиста, к которым можно вернуться в кабинете.</p><p>Начни с бесплатной ознакомительной встречи.</p><a class="j-btn" href="https://t.me/senimexpertbot?start=booking" target="_blank" rel="noopener noreferrer">Записаться на знакомство</a></section><p class="j-muted">Автоматического списания нет. После подтверждения оплаты доступ открывает администратор.</p>`;
 }
 function jBook(){return `<section class="j-card j-hero"><h2>Моя книга жизни</h2>${jBtn('Мой персональный гид',"window.journeyTab('guide')",true)}<p>Ответы из завершённых заданий автоматически собираются по темам. Каждый цикл сохраняется отдельно.</p><label>Раздел<select id="v4-book-cat" onchange="window.v4BookLoad()">${Object.entries(V4_CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label><input id="v4-fav-only" type="checkbox" onchange="window.v4BookLoad()"> Только избранное</label>${jBtn('Открыть раздел','window.v4BookLoad()')}${jBtn('Сохранить всю книгу в PDF','window.v4BookPrint()',true)}</section><div id="v4-book-items"></div>`;}
-async function v4Gather(){const uid=J.uid, runs=[...J.runs];const [notes,favs,...entries]=await Promise.all([jRoot(uid).collection('bookNotes').get(),jRoot(uid).collection('bookFavorites').get(),...runs.map(r=>jRoot(uid).collection('runs').doc(r.id).collection('entries').get())]);if(!v4Own()||uid!==J.uid)return null;const rows=[];runs.forEach((r,i)=>{const runLabel=`${jTitle(r.programId)} · прохождение № ${runs.length-i}`;entries[i].forEach(doc=>{const e=doc.data();if(!e.completed)return;const base={date:e.updatedAt,source:runLabel,day:e.day};(e.answers||[]).forEach((a,k)=>{const cat=JP_BOOK_LABELS[a.label]||(r.programId===J_PID?V4_TAGS[e.day]?.[k]:J.library?.[r.programId]?.program?.tags?.[e.day]?.[k]);if(cat&&a.text?.trim())rows.push({...base,id:`${r.id}-${e.day}-${k}`,cat,title:a.label,text:a.text});});if(e.insight?.trim())rows.push({...base,id:`${r.id}-${e.day}-i`,cat:'insights',title:'Мои размышления',text:e.insight});if(e.action?.trim())rows.push({...base,id:`${r.id}-${e.day}-a`,cat:'decisions',title:'Моё действие',text:e.action});});if(r.finishedAt){rows.push({id:r.id+'-dyn',cat:'dynamics',title:'Точка А → точка Б',text:jAxes(r.programId).map((x,k)=>`${x}: ${r.pointA[k]} → ${r.pointB[k]}`).join('\n'),date:r.finishedAt,source:runLabel});rows.push({id:r.id+'-run',cat:'runs',title:jTitle(r.programId),text:'Завершённое прохождение',date:r.finishedAt,source:runLabel,run:r.id});}});notes.forEach(d=>{if(!/^[-A-Za-z0-9]+$/.test(d.id))return;const n=d.data();rows.push({id:d.id,cat:n.category,title:n.title,text:n.text,date:n.createdAt,source:'Личная запись',manual:true});});const set=new Set(favs.docs.map(d=>d.id));return rows.map(x=>({...x,fav:set.has(x.id)})).sort((a,b)=>activityMs(b.date)-activityMs(a.date));}
+async function v4Gather(){const uid=J.uid, runs=[...J.runs];const [notes,favs,...entries]=await Promise.all([jRoot(uid).collection('bookNotes').get(),jRoot(uid).collection('bookFavorites').get(),...runs.map(r=>jRoot(uid).collection('runs').doc(r.id).collection('entries').get())]);if(!v4Own()||uid!==J.uid)return null;const rows=[];runs.forEach((r,i)=>{const runLabel=`${jTitle(r.programId)} · прохождение № ${runs.length-i}`;entries[i].forEach(doc=>{const e=doc.data();if(!e.completed)return;const base={date:e.updatedAt,source:runLabel,day:e.day};(e.answers||[]).forEach((a,k)=>{const cat=JP_BOOK_LABELS[a.label]||(r.programId===J_PID?V4_TAGS[e.day]?.[k]:J.library?.[r.programId]?.program?.tags?.[e.day]?.[k]);if(cat&&a.text?.trim())rows.push({...base,id:`${r.id}-${e.day}-${k}`,cat,title:a.label,text:a.text});});if(e.insight?.trim())rows.push({...base,id:`${r.id}-${e.day}-i`,cat:'insights',title:'Мои размышления',text:e.insight});if(e.action?.trim())rows.push({...base,id:`${r.id}-${e.day}-a`,cat:'decisions',title:'Моё действие',text:e.action});});if(r.finishedAt){rows.push({id:r.id+'-dyn',cat:'dynamics',title:'Точка А → точка Б',text:jAxes(r.programId).map((x,k)=>`${x}: ${r.pointA[k]} → ${r.pointB[k]}`).join('\n'),date:r.finishedAt,source:runLabel});rows.push({id:r.id+'-run',cat:'runs',title:jTitle(r.programId),text:'Завершённое прохождение',date:r.finishedAt,source:runLabel,run:r.id});}});notes.forEach(d=>{if(!/^[-A-Za-z0-9]+$/.test(d.id)||d.id.startsWith(PT_PREFIX))return;const n=d.data();rows.push({id:d.id,cat:n.category,title:n.title,text:n.text,date:n.createdAt,source:'Личная запись',manual:true});});const set=new Set(favs.docs.map(d=>d.id));return rows.map(x=>({...x,fav:set.has(x.id)})).sort((a,b)=>activityMs(b.date)-activityMs(a.date));}
 function v4Row(x,print=false){return `<section class="j-card"><small>${jEsc(x.source)} · ${jDate(x.date)}${x.day?' · день '+x.day:''}</small><h3>${jEsc(x.title)}</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${jEsc(x.text)}</p>${print?'':jpBookCards(x)}${print?'':`${x.run?jBtn('Открыть отчёт',`window.journeyRun('${x.run}')`):''}${jBtn(x.fav?'★ Убрать из избранного':'☆ В избранное',`window.v4Favorite('${x.id}',${!x.fav})`,true)}${x.manual?jBtn('Редактировать',`window.v4EditNote('${x.id}')`,true)+jBtn('Удалить',`window.v4DeleteNote('${x.id}')`,true):''}`}</section>`;}
 window.v4BookLoad=async()=>{const host=g('v4-book-items'),cat=g('v4-book-cat')?.value;if(!v4Own()||!host||!cat)return;host.textContent='Загрузка…';try{const rows=await v4Gather();if(!rows||!v4Own()||g('v4-book-cat')?.value!==cat||g('v4-book-items')!==host)return;const list=rows.filter(x=>x.cat===cat&&(!g('v4-fav-only')?.checked||x.fav));host.innerHTML=(cat!=='dynamics'&&cat!=='runs'?`<section class="j-card"><h3>Добавить личную запись</h3><label>Название<input id="v4-note-title" maxlength="160"></label><label>Текст<textarea id="v4-note-text" maxlength="12000" rows="5"></textarea></label>${jBtn('Сохранить','window.v4SaveNote()')}<input type="hidden" id="v4-note-id"></section>`:'')+(list.map(x=>v4Row(x)).join('')||'<p>Пока нет записей в этом разделе.</p>')+jBtn('Сохранить раздел в PDF','window.v4BookPrint(true)',true);}catch(e){if(v4Own()&&g('v4-book-items')===host)host.textContent='Ошибка: '+e.message;}};
 window.v4Favorite=async(id,yes)=>{if(!v4Own()||!/^[-A-Za-z0-9]+$/.test(id))return;try{const ref=jRoot(J.uid).collection('bookFavorites').doc(id);if(yes)await ref.set({updatedAt:jNow()});else await ref.delete();await window.v4BookLoad();}catch(e){jMsg(e.message);}};
