@@ -1511,6 +1511,103 @@ body{background:var(--senim-bg);color:var(--senim-ink)}
 @media(max-width:650px){#s-rhythm .rm-hero{padding:20px 16px;border-radius:21px}.rm-compass{width:45px;height:45px;font-size:26px}.rm-route{gap:4px;padding:11px 4px}.rm-route span{flex-direction:column;gap:5px;text-align:center;font-size:10px}.rm-route i{width:27px;height:27px}.rm-route b{letter-spacing:1px}.rm-dir-grid{grid-template-columns:1fr}.rm-baseline{flex-direction:column;align-items:stretch}.rm-stats{gap:6px}.rm-stats button{padding:12px 5px}.rm-stats span{font-size:10.5px}.rm-tabs button{font-size:12px;padding:10px 4px}.rm-hero-actions button{min-width:120px;font-size:13px}.rm-home-entry{padding:14px 12px;gap:10px}.rm-home-entry strong{font-size:16px}.rm-home-entry small{font-size:11px}.rm-home-entry .rm-entry-icon{width:40px;height:40px}.rm-edit-grid{grid-template-columns:1fr}.rm-task{padding:11px}.rm-tags{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.rm-home-entry{transition:none;transform:none}}
 
+</style><style id="senim-habit-style">
+/* SENIM habit tracker — follows the existing cream / sage / gold system. */
+#ht-section{display:grid;gap:16px;color:#423a34;min-width:0}
+#ht-section h3,#ht-section h4{color:#423a34;margin:0;font-weight:700;line-height:1.3}
+#ht-section h3{font-size:21px}#ht-section h4{font-size:16px}
+#ht-section p{margin:7px 0 0;color:#6c625b;line-height:1.55;font-size:14px}
+#ht-section .rh-card{margin:0;padding:20px;border:1px solid #d9d1c4;background:#fffcf7;border-radius:20px}
+.ht-hero{padding:22px;border-radius:22px;background:linear-gradient(135deg,#eee8d9 0%,#f9f3e6 57%,#e4ebdf 100%);border:1px solid #cfc5ae;box-shadow:0 7px 22px #6b56330e}
+#ht-section .ht-hero h3{font-size:26px;letter-spacing:-.35px}
+.ht-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#ht-section .rh-btn{background:#4e6854;color:#fff!important;border-color:#4e6854;min-height:42px;padding:10px 15px;font-weight:650}
+#ht-section .rh-secondary{background:#fffdf8;color:#456149!important;border:1px solid #9fae98}
+.ht-today-summary{display:flex;align-items:center;gap:20px;background:#fffdf5bb;padding:16px;border:1px solid #d6cbb5;border-radius:15px;margin-top:18px}
+.ht-today-summary>div:first-child{min-width:98px}
+.ht-today-summary strong{display:block;font:700 27px/1.1 inherit;color:#3c5945;font-size:27px;font-weight:750}
+.ht-today-summary small{color:#665f53;font-size:12px}
+.ht-today-progress{flex:1;min-width:0}
+.ht-today-progress>div,.ht-mini-bar{height:7px;background:#e5e0d5;border-radius:10px;overflow:hidden;margin:5px 0}
+.ht-today-progress i,.ht-mini-bar i,.ht-month-bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#8da38a,#4d6b56);transition:width .2s}
+#ht-section .ht-habit{border:1px solid #dcd4c8;border-radius:17px;padding:15px;margin:12px 0 0;background:#fffdf8}
+#ht-section .ht-habit.ht-done{background:#edf2e7;border-color:#b3c4a8}
+.ht-habit-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ht-habit-head>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.ht-area{display:inline-block;color:#6d705e;font-size:11px;letter-spacing:.3px;font-weight:650;margin-bottom:5px}
+.ht-count{flex-shrink:0;font-size:19px;font-weight:750;color:#49644f;min-width:43px;text-align:center;border-radius:12px;background:#e8eee3;padding:7px 9px}
+.ht-slots{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 10px}
+#ht-section .ht-slot{display:flex;align-items:center;gap:7px;justify-content:center;flex:1;min-width:76px;min-height:43px;background:#fffdf6;color:#4f493d;border:1px solid #cfc4b2;border-radius:12px;padding:7px 9px;cursor:pointer;box-shadow:0 2px 4px #4537230b}
+#ht-section .ht-slot span{width:23px;height:23px;display:grid;place-items:center;border:1px solid #b7a98c;border-radius:50%;font-size:12px}
+#ht-section .ht-slot.checked{background:#4e6955;border-color:#4e6955;color:white!important}
+#ht-section .ht-slot.checked span{border-color:#fff9;background:#ffffff22}
+#ht-section .ht-slot small{font-size:12px;white-space:nowrap;color:inherit}
+.ht-habit-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ht-state{color:#5a6b4c;font-weight:650;font-size:12px}
+#ht-section .ht-link{background:transparent;border:0;color:#4e6955;font-size:12px;font-weight:650;padding:9px 8px;border-radius:8px;cursor:pointer}
+#ht-section .ht-remove{color:#8b625b}
+#ht-section button:focus-visible,#ht-section input:focus-visible,#ht-section select:focus-visible{outline:2px solid #a78151;outline-offset:2px}
+.ht-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ht-section .ht-editor label,#ht-section .ht-history label{font-size:13px;font-weight:650;display:block;margin-top:14px;color:#534c41}
+#ht-section .ht-editor input:not([type=checkbox]),#ht-section select{width:100%;min-width:0;color:#423a34;border:1px solid #d7cbb8;background:#fffdf9;border-radius:11px;padding:10px 12px;margin-top:6px;min-height:43px}
+.ht-week-options{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 10px}
+#ht-section .ht-week-options .rh-btn{padding:7px 11px;min-height:34px;font-size:12px}
+.ht-daypick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 12px}
+#ht-section .ht-daypick label{margin:0;position:relative;cursor:pointer}
+.ht-daypick input{position:absolute;opacity:0;width:1px;height:1px}
+.ht-daypick span{display:grid;place-items:center;min-height:43px;border:1px solid #cfc4b4;border-radius:9px;color:#66584a;background:#fffdf8;font-size:13px}
+.ht-daypick input:checked+span{background:#526e57;color:#fff;border-color:#526e57}
+.ht-daypick input:focus-visible+span{outline:2px solid #a78151;outline-offset:2px}
+#ht-section .ht-editor>.rh-btn{margin-top:12px}
+.ht-period{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:#eee8dd;padding:5px;border-radius:12px;margin:16px 0}
+#ht-section .ht-period button{border:0;background:transparent;color:#675c51;min-height:38px;border-radius:9px;padding:8px 6px;font-weight:650;cursor:pointer}
+#ht-section .ht-period button.selected{background:#fffdf8;box-shadow:0 2px 5px #4738201f;color:#3e5947}
+.ht-nav{display:grid;grid-template-columns:40px 1fr 40px;gap:5px;align-items:center;text-align:center;margin:8px 0}
+.ht-nav strong{font-size:14px;text-transform:capitalize;color:#4c4538}
+#ht-section .ht-nav button{border:1px solid #d1c4b2;background:#fffdf7;color:#4c654e;border-radius:10px;height:40px;font-size:25px;cursor:pointer;padding:0}
+#ht-section button:disabled{opacity:.45;cursor:not-allowed}
+.ht-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0 13px}
+.ht-metrics>div{padding:12px 8px;background:#f0ebdf;border:1px solid #e3dac9;border-radius:12px;text-align:center;min-width:0}
+.ht-metrics strong{display:block;color:#435f4a;font-size:22px;font-weight:750;white-space:nowrap}
+.ht-metrics strong small{font-size:12px;color:#726b60}
+.ht-metrics>div>span{display:block;color:#685e50;font-size:11px;line-height:1.35;margin-top:4px}
+.ht-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.ht-weekday{text-align:center;font-size:11px;color:#71695d;font-weight:650;padding:4px 0}
+#ht-section .ht-cell{margin:0;display:grid;place-items:center;align-content:center;gap:3px;min-width:0;height:50px;border:1px solid #e0d4c3;border-radius:9px;background:#f3ece0;color:#554a3e;cursor:pointer;padding:3px 0}
+.ht-cell b{font-weight:700;font-size:14px}.ht-cell small{font-size:10px;color:inherit}
+#ht-section .ht-cell.full{background:#55755b;color:white;border-color:#55755b}
+#ht-section .ht-cell.partial{background:#dce5ce;color:#41543b;border-color:#b6c4a5}
+#ht-section .ht-cell.miss{background:#f2e4d7;color:#7e5e4b}
+#ht-section .ht-cell.off{background:#f7f3eb;color:#a29a8d;border-color:#eee6da}
+#ht-section .ht-cell.current{border:2px solid #b3915f}
+#ht-section .ht-cell.chosen{outline:2px solid #a27f4b;outline-offset:1px}
+.ht-legend{display:flex;flex-wrap:wrap;gap:9px 12px;margin:12px 0;font-size:11px;color:#6a6155}
+.ht-legend span{display:flex;align-items:center;gap:5px}
+.ht-swatch{height:10px;width:10px;border-radius:3px;border:1px solid #c9c0b1}
+.ht-swatch.full{background:#55755b;border-color:#55755b}.ht-swatch.partial{background:#dce5ce}.ht-swatch.miss{background:#f2e4d7}.ht-swatch.off{background:#f7f3eb}
+.ht-year{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#ht-section .ht-month-cell{border:1px solid #d8cebb;background:#fcf8ef;padding:10px 9px;border-radius:12px;cursor:pointer;display:grid;gap:5px;text-align:left;color:#544c3c}
+.ht-month-cell span{text-transform:capitalize;font-size:12px}.ht-month-cell strong{color:#44614a;font-size:17px}.ht-month-cell small{color:#6e6356;font-size:11px}
+.ht-month-bar{height:7px;background:#e7dfd0;border-radius:6px;overflow:hidden}
+.ht-breakdown{border-top:1px solid #e6dcd0;margin-top:15px;padding-top:15px}
+.ht-break-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:12px 0;color:#605547;font-size:13px}
+.ht-break-row span{overflow-wrap:anywhere}.ht-break-row b{color:#48644d}.ht-break-row .ht-mini-bar{grid-column:1/-1}
+.ht-past{padding-top:16px;margin-top:16px;border-top:1px solid #e6dcd0}
+#ht-section .ht-history-note{font-size:12px;margin-top:15px;color:#786e60}
+#ht-section .ht-empty{padding:12px;background:#f6f1e8;border-radius:11px;color:#74695e}
+#ht-section .ht-template{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#f8f4ea;border:1px solid #d9cebd;border-radius:12px;cursor:pointer;margin-top:9px;color:#494232}
+.ht-template strong,.ht-template small{display:block;overflow-wrap:anywhere}
+.ht-template strong{font-size:14px;font-weight:650}.ht-template small{font-size:12px;margin-top:5px;color:#6e695c}
+.ht-template b{font-size:25px;color:#4d6a55}
+.ht-manage{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;padding:11px 0;border-bottom:1px solid #e5ded1}
+.ht-manage>div:first-child{flex:1;min-width:150px;overflow-wrap:anywhere}
+.ht-manage strong{display:block;font-size:14px}.ht-manage small{display:block;color:#746b5e;font-size:11px;margin-top:3px}
+.ht-manage-section details{margin-top:12px}.ht-manage-section summary{font-weight:650;cursor:pointer;color:#546c55}
+.ht-home-entry .rm-entry-icon{background:#edf0e6;color:#57745a}
+.ht-roadmap-link{display:flex!important;width:100%;align-items:center;justify-content:space-between;text-align:left;margin-bottom:14px;gap:12px}
+.ht-roadmap-link small{display:block;font-weight:400;margin-top:3px;color:#f2f4ed}
+@media(max-width:520px){#ht-section{gap:12px}#ht-section .rh-card,.ht-hero{padding:15px;border-radius:16px}.ht-form-grid{grid-template-columns:1fr;gap:0}.ht-metrics strong{font-size:19px}.ht-calendar{gap:4px}#ht-section .ht-cell{height:44px}.ht-cell b{font-size:13px}.ht-cell small{font-size:9px}.ht-year{gap:5px}.ht-today-summary{gap:12px;padding:12px}}
+
 </style></head>
 <body>
 <!-- BUILD: DASHBOARD-CLIENT-TABLE-CALENDAR-DATE-FIX-2026-08-29 -->
@@ -8140,7 +8237,7 @@ function v4Membership(){
  return `<section class="j-card j-hero"><h2>Тарифы</h2><p>Выбери формат, который подходит именно тебе. Твои записи, отчёты и история сохраняются после окончания доступа.</p>${jPaid()?'<p class="j-tag">Все опубликованные программы для личного прохождения включены в ваш профессиональный тариф.</p>':''}${J.membership?`<p>Подписка: ${v4Live(J.membership)?'активна до '+jDate(J.membership.expiresAt):'неактивна'}</p>`:''}${J_LIBRARY.filter(p=>J.library?.[p.id]?.grant).map(p=>{const d=J.library[p.id].grant;return `<p>${jEsc(p.title)}: ${v4Live(d)?d.expiresAt?'до '+jDate(d.expiresAt):'бессрочно':'доступ завершён'}</p>`;}).join('')}</section><section class="j-card"><h3>Бесплатно</h3><p><b>0 ₸</b> · первые 3 урока каждой опубликованной программы, личная история, книга жизни, навигатор, дневники, базовый персональный гид и краткий «Мой ритм жизни».</p>${jBtn('Выбрать программу',"window.journeyTab('catalog')",true)}</section><section class="j-card"><h3>Что входит в SENIM Expert Space</h3><p>Личное пространство для развития, ежедневных практик и осознанного планирования.</p><div class="rh-table-wrap"><table class="rh-plan-table"><thead><tr><th>Возможности</th><th>Бесплатно<br>0 ₸</th><th>Месяц<br>5 990 ₸</th><th>Год<br>49 900 ₸</th></tr></thead><tbody><tr><td>365 встреч с собой · дневник</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>365 открытий · доступные уроки</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Колесо сфер и доступные личные инструменты</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Опубликованные программы</td><td>Первые 3 урока каждой</td><td>Все уроки</td><td>Все уроки</td></tr><tr><td>Повторные прохождения полных программ</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Книга жизни, личная история, отчёты</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Навигатор, профиль, базовые подсказки и карта гармонии</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Персональный гид</td><td>Базовые функции</td><td>Расширенный доступ</td><td>Расширенный доступ</td></tr><tr><td>Мой ритм жизни · энергии года, месяца и дня</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Краткий обзор и 3 действия дня</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Подробный разбор по 10 сферам, плюсы, риски и баланс</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Задачи года и месяца</td><td>Базовые</td><td>Расширенные</td><td>Расширенные</td></tr><tr><td>10 рекомендаций на день, календарь 12 месяцев</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Свой план, отметки выполнения, рефлексия и архив</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Новые опубликованные платные материалы</td><td>—</td><td>В срок подписки</td><td>В срок подписки</td></tr></tbody></table></div><p class="j-muted">Месячная и годовая подписки дают одинаковые возможности на срок действия. Годовая — 21 980 ₸ экономии (около 31%) по сравнению с 12 месячными платежами. Отдельная программа не включает расширенную прогностику. Личный коучинг включает подписку Space на оплаченный период; доступ активируется специалистом. Оплата подтверждается вручную.</p></section>${mainCards}<details class="j-card"><summary>Другие варианты доступа: 3 месяца и одна программа</summary>${additionalCards}</details><section class="j-card"><h3>Индивидуальный коучинг с Юлией Солдатовой</h3><p><strong>100 000 ₸ в месяц</strong> · контракт 3 месяца · 1 встреча в неделю по 60 минут.</p><p><strong>Юлия Солдатова</strong> — профессиональный коуч, игротерапевт, МАК-терапевт, автор трансформационных игр и основатель SENIM Expert Space.</p><p>Выпускница COACHING.UP University. Диплом об окончании международной программы подготовки профессиональных коучей, аккредитованной по стандартам трёх международных организаций:</p><ul><li><strong>ICF Level 2</strong> — International Coaching Federation</li><li><strong>EMCC Global EQA Senior Practitioner</strong> — European Mentoring and Coaching Council</li><li><strong>AC AADCT</strong> — Association for Coaching</li></ul><p><strong>Master Life Coach</strong> — Transformation Academy, США.</p><p>Коучинг с опорой на профессиональные компетенции и этические принципы ICF.</p><details><summary>О Юлии и её подходе</summary><p>Более 9 лет в сфере самопознания и развития, более 100 проведённых трансформационных игр.</p><h3>Мой подход</h3><p>Мне важно, чтобы человек не просто разобрался в себе, а смог перенести открытия из сессий в реальную жизнь. Мы исследуем то, что действительно важно именно тебе, замечаем привычные сценарии, находим внутренние ресурсы и переводим осознания в конкретные шаги.</p><p>Я не даю готовых ответов и не решаю за тебя, как правильно жить. Я создаю пространство для честного разговора, новых перспектив и самостоятельных решений. При необходимости и с твоего согласия мы можем использовать метафорические карты и авторские инструменты самопознания.</p><p>Мои авторские игры: «Моя аутентичность», «Поток жизни», «Чакровая диагностика».</p></details><h4>Что входит в сопровождение</h4><p><strong>Индивидуальные встречи каждую неделю.</strong> На сессиях мы работаем с твоими актуальными запросами, целями, решениями и тем, что мешает двигаться вперёд. Темп и фокус работы определяем вместе.</p><p><strong>Личный кабинет и история сессий.</strong> В одном пространстве сохраняются проведённые встречи, твои запросы, результаты и доступные тебе конспекты. Можно возвращаться к важным моментам, даже спустя время.</p><p><strong>Инсайты и конкретные действия.</strong> После встреч остаются ключевые открытия, согласованные шаги, рекомендации и темы для дальнейшей работы. Это помогает не терять связь между сессиями.</p><p><strong>Отслеживание динамики.</strong> Ты можешь видеть пройденный путь, возвращаться к исходным целям, замечать изменения в своих мыслях, решениях и действиях, а также отмечать свои достижения.</p><p><strong>Полный доступ к SENIM Expert Space.</strong> Все опубликованные трансформационные программы, расширенный персональный гид, практики с МАК, «Мой ритм жизни» с персональными энергиями года, месяца и дня, дневники, планирование, 365 встреч с собой и 365 открытий — на оплаченный период без отдельной подписки.</p><p><strong>Итоги сотрудничества.</strong> В конце контракта подводим итоги: что изменилось, какие цели удалось реализовать, какие опоры и ресурсы ты открыла. Есть итоговая рефлексия клиента и отчёт специалиста, к которым можно вернуться в кабинете.</p><p>Начни с бесплатной ознакомительной встречи.</p><a class="j-btn" href="https://t.me/senimexpertbot?start=booking" target="_blank" rel="noopener noreferrer">Записаться на знакомство</a></section><p class="j-muted">Автоматического списания нет. После подтверждения оплаты доступ открывает администратор.</p>`;
 }
 function jBook(){return `<section class="j-card j-hero"><h2>Моя книга жизни</h2>${jBtn('Мой персональный гид',"window.journeyTab('guide')",true)}<p>Ответы из завершённых заданий автоматически собираются по темам. Каждый цикл сохраняется отдельно.</p><label>Раздел<select id="v4-book-cat" onchange="window.v4BookLoad()">${Object.entries(V4_CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label><input id="v4-fav-only" type="checkbox" onchange="window.v4BookLoad()"> Только избранное</label>${jBtn('Открыть раздел','window.v4BookLoad()')}${jBtn('Сохранить всю книгу в PDF','window.v4BookPrint()',true)}</section><div id="v4-book-items"></div>`;}
-async function v4Gather(){const uid=J.uid, runs=[...J.runs];const [notes,favs,...entries]=await Promise.all([jRoot(uid).collection('bookNotes').get(),jRoot(uid).collection('bookFavorites').get(),...runs.map(r=>jRoot(uid).collection('runs').doc(r.id).collection('entries').get())]);if(!v4Own()||uid!==J.uid)return null;const rows=[];runs.forEach((r,i)=>{const runLabel=`${jTitle(r.programId)} · прохождение № ${runs.length-i}`;entries[i].forEach(doc=>{const e=doc.data();if(!e.completed)return;const base={date:e.updatedAt,source:runLabel,day:e.day};(e.answers||[]).forEach((a,k)=>{const cat=JP_BOOK_LABELS[a.label]||(r.programId===J_PID?V4_TAGS[e.day]?.[k]:J.library?.[r.programId]?.program?.tags?.[e.day]?.[k]);if(cat&&a.text?.trim())rows.push({...base,id:`${r.id}-${e.day}-${k}`,cat,title:a.label,text:a.text});});if(e.insight?.trim())rows.push({...base,id:`${r.id}-${e.day}-i`,cat:'insights',title:'Мои размышления',text:e.insight});if(e.action?.trim())rows.push({...base,id:`${r.id}-${e.day}-a`,cat:'decisions',title:'Моё действие',text:e.action});});if(r.finishedAt){rows.push({id:r.id+'-dyn',cat:'dynamics',title:'Точка А → точка Б',text:jAxes(r.programId).map((x,k)=>`${x}: ${r.pointA[k]} → ${r.pointB[k]}`).join('\n'),date:r.finishedAt,source:runLabel});rows.push({id:r.id+'-run',cat:'runs',title:jTitle(r.programId),text:'Завершённое прохождение',date:r.finishedAt,source:runLabel,run:r.id});}});notes.forEach(d=>{if(!/^[-A-Za-z0-9]+$/.test(d.id)||d.id.startsWith(PT_PREFIX)||d.id.startsWith('roadmap-goals-'))return;const n=d.data();rows.push({id:d.id,cat:n.category,title:n.title,text:n.text,date:n.createdAt,source:'Личная запись',manual:true});});const set=new Set(favs.docs.map(d=>d.id));return rows.map(x=>({...x,fav:set.has(x.id)})).sort((a,b)=>activityMs(b.date)-activityMs(a.date));}
+async function v4Gather(){const uid=J.uid, runs=[...J.runs];const [notes,favs,...entries]=await Promise.all([jRoot(uid).collection('bookNotes').get(),jRoot(uid).collection('bookFavorites').get(),...runs.map(r=>jRoot(uid).collection('runs').doc(r.id).collection('entries').get())]);if(!v4Own()||uid!==J.uid)return null;const rows=[];runs.forEach((r,i)=>{const runLabel=`${jTitle(r.programId)} · прохождение № ${runs.length-i}`;entries[i].forEach(doc=>{const e=doc.data();if(!e.completed)return;const base={date:e.updatedAt,source:runLabel,day:e.day};(e.answers||[]).forEach((a,k)=>{const cat=JP_BOOK_LABELS[a.label]||(r.programId===J_PID?V4_TAGS[e.day]?.[k]:J.library?.[r.programId]?.program?.tags?.[e.day]?.[k]);if(cat&&a.text?.trim())rows.push({...base,id:`${r.id}-${e.day}-${k}`,cat,title:a.label,text:a.text});});if(e.insight?.trim())rows.push({...base,id:`${r.id}-${e.day}-i`,cat:'insights',title:'Мои размышления',text:e.insight});if(e.action?.trim())rows.push({...base,id:`${r.id}-${e.day}-a`,cat:'decisions',title:'Моё действие',text:e.action});});if(r.finishedAt){rows.push({id:r.id+'-dyn',cat:'dynamics',title:'Точка А → точка Б',text:jAxes(r.programId).map((x,k)=>`${x}: ${r.pointA[k]} → ${r.pointB[k]}`).join('\n'),date:r.finishedAt,source:runLabel});rows.push({id:r.id+'-run',cat:'runs',title:jTitle(r.programId),text:'Завершённое прохождение',date:r.finishedAt,source:runLabel,run:r.id});}});notes.forEach(d=>{if(!/^[-A-Za-z0-9]+$/.test(d.id)||d.id.startsWith(PT_PREFIX)||d.id.startsWith('roadmap-goals-')||d.id.startsWith('habit-v1-'))return;const n=d.data();rows.push({id:d.id,cat:n.category,title:n.title,text:n.text,date:n.createdAt,source:'Личная запись',manual:true});});const set=new Set(favs.docs.map(d=>d.id));return rows.map(x=>({...x,fav:set.has(x.id)})).sort((a,b)=>activityMs(b.date)-activityMs(a.date));}
 function v4Row(x,print=false){return `<section class="j-card"><small>${jEsc(x.source)} · ${jDate(x.date)}${x.day?' · день '+x.day:''}</small><h3>${jEsc(x.title)}</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${jEsc(x.text)}</p>${print?'':jpBookCards(x)}${print?'':`${x.run?jBtn('Открыть отчёт',`window.journeyRun('${x.run}')`):''}${jBtn(x.fav?'★ Убрать из избранного':'☆ В избранное',`window.v4Favorite('${x.id}',${!x.fav})`,true)}${x.manual?jBtn('Редактировать',`window.v4EditNote('${x.id}')`,true)+jBtn('Удалить',`window.v4DeleteNote('${x.id}')`,true):''}`}</section>`;}
 window.v4BookLoad=async()=>{const host=g('v4-book-items'),cat=g('v4-book-cat')?.value;if(!v4Own()||!host||!cat)return;host.textContent='Загрузка…';try{const rows=await v4Gather();if(!rows||!v4Own()||g('v4-book-cat')?.value!==cat||g('v4-book-items')!==host)return;const list=rows.filter(x=>x.cat===cat&&(!g('v4-fav-only')?.checked||x.fav));host.innerHTML=(cat!=='dynamics'&&cat!=='runs'?`<section class="j-card"><h3>Добавить личную запись</h3><label>Название<input id="v4-note-title" maxlength="160"></label><label>Текст<textarea id="v4-note-text" maxlength="12000" rows="5"></textarea></label>${jBtn('Сохранить','window.v4SaveNote()')}<input type="hidden" id="v4-note-id"></section>`:'')+(list.map(x=>v4Row(x)).join('')||'<p>Пока нет записей в этом разделе.</p>')+jBtn('Сохранить раздел в PDF','window.v4BookPrint(true)',true);}catch(e){if(v4Own()&&g('v4-book-items')===host)host.textContent='Ошибка: '+e.message;}};
 window.v4Favorite=async(id,yes)=>{if(!v4Own()||!/^[-A-Za-z0-9]+$/.test(id))return;try{const ref=jRoot(J.uid).collection('bookFavorites').doc(id);if(yes)await ref.set({updatedAt:jNow()});else await ref.delete();await window.v4BookLoad();}catch(e){jMsg(e.message);}};
@@ -8497,7 +8594,7 @@ function summaryHTML(){
 }
 function home(id){
  const el=g(hosts[id]);if(!el)return;const uid=CU?.uid,token=++serial;
- el.innerHTML='<button type="button" class="rm-home-entry" onclick="window.senimRhythmOpen(\'roadmap\')"><span class="rm-entry-icon" aria-hidden="true">↗</span><span><strong>Моя дорожная карта</strong><small>Точка А → цели → действия · единый личный план</small></span><span class="rm-entry-arrow" aria-hidden="true">›</span></button><section class="rh-card rh-home-card"><div class="rh-top"><div><small>ЛИЧНОЕ ПРОСТРАНСТВО</small><h2>Мой ритм жизни</h2></div><span class="rh-symbol" aria-hidden="true">✧</span></div><div data-rh-home>Загружаем…</div></section>';
+ el.innerHTML='<button type="button" class="rm-home-entry" onclick="window.senimRhythmOpen(\'roadmap\')"><span class="rm-entry-icon" aria-hidden="true">↗</span><span><strong>Моя дорожная карта</strong><small>Точка А → цели → действия · единый личный план</small></span><span class="rm-entry-arrow" aria-hidden="true">›</span></button><button type="button" class="rm-home-entry ht-home-entry" onclick="window.senimRhythmOpen(\'habits\')"><span class="rm-entry-icon" aria-hidden="true">✓</span><span><strong>Трекер привычек</strong><small>Мои регулярные действия · неделя, месяц, год</small></span><span class="rm-entry-arrow" aria-hidden="true">›</span></button><section class="rh-card rh-home-card"><div class="rh-top"><div><small>ЛИЧНОЕ ПРОСТРАНСТВО</small><h2>Мой ритм жизни</h2></div><span class="rh-symbol" aria-hidden="true">✧</span></div><div data-rh-home>Загружаем…</div></section>';
  if(!own(uid)){el.innerHTML='';return;}
  load(uid).then(s=>{if(!s||!own(uid)||serial!==token||active()!==id)return;const e=el.querySelector('[data-rh-home]');if(e)e.innerHTML=s.error?'<p>'+h(s.error)+'</p><button class="rh-btn" onclick="window.senimRhythmRefresh()">Повторить</button>':summaryHTML();});
 }
@@ -8515,7 +8612,7 @@ window.senimRhythmOpen=async v=>{
   if(from!=='s-rhythm'&&from!=='s-journey'&&from!=='s-personal-tools')s.back=from;
   if(!s.back||s.back==='s-rhythm'||s.back==='s-journey')s.back=CU.role==='specialist'?'s-dash':CU.standalone?'s-v4-personal':'s-cv';
   if(s.error){host().innerHTML='<section class="rh-card"><p>'+h(s.error)+'</p><button class="rh-btn" onclick="window.senimRhythmOpen(\'day\')">Повторить</button></section>';return;}
-  if(v==='roadmap'){rmOpen(s);return;}
+  if(v==='roadmap'||v==='habits'){rmOpen(s,v==='habits'?'habits':'directions');return;}
   R=null;
   if(v==='archive'){s.note=null;await archive();return;}
   s.key=getKey(v);visited[parts(s.key)]=s.key;await openPeriod();
@@ -8596,18 +8693,187 @@ async function rmWheels(uid,docs){
 }
 async function rmLoad(r){
  if(!rmLive(r))return;const token=++r.serial;g('rm-content').innerHTML='<section class="rh-card"><p>Собираем твои цели, сферы и задачи…</p></section>';
- try{const [docs,goal]=await Promise.all([jRoot(r.uid).collection('bookNotes').where('category','==','energies').get({source:'server'}),rmGoalRef(r.uid,r.year).get({source:'server'})]);if(!rmLive(r)||r.serial!==token)return;r.rows=rmRows(docs.docs,r.birth);r.goals=rmGoalData(goal);r.goalVersion=goal.exists?goal.data().text:null;
+ try{const [docs,goal]=await Promise.all([jRoot(r.uid).collection('bookNotes').where('category','==','energies').get({source:'server'}),rmGoalRef(r.uid,r.year).get({source:'server'})]);if(!rmLive(r)||r.serial!==token)return;r.ht=htReadDocs(docs.docs);r.rows=rmRows(docs.docs,r.birth);r.goals=rmGoalData(goal);r.goalVersion=goal.exists?goal.data().text:null;
   try{r.wheels=await rmWheels(r.uid,docs.docs);r.wheelError=false;}catch(e){r.wheels=[];r.wheelError=true;console.warn('Roadmap wheel',e);}
   if(!rmLive(r)||r.serial!==token)return;r.ready=true;rmRender(r);
  }catch(e){if(rmLive(r)&&r.serial===token){r.ready=false;g('rm-content').innerHTML='<section class="rh-card"><p>Не удалось загрузить сохранённый план. Твои данные не изменены.</p><button class="rh-btn" onclick="window.rmRefresh()">Повторить</button></section>';}}
 }
-function rmOpen(s){
- if(!s||!own(s.uid))return;s.note=null;const r=R={uid:s.uid,birth:s.birth,year:today().slice(0,4),tab:'directions',rows:[],goals:{},wheels:[],serial:0,busy:false,ready:false,message:'',area:'all'};
+// SENIM habit tracker. Owner-only records in existing bookNotes; no mutations to roadmap or diaries.
+const HT_PREFIX='habit-v1-', HT_DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], HT_ALL=[1,2,3,4,5,6,7];
+const HT_TEMPLATES=[
+ {name:'Время для чтения · 10 минут',area:'Личное развитие',count:1,days:HT_ALL},
+ {name:'Короткая утренняя и вечерняя рефлексия',area:'Личное развитие',count:2,days:HT_ALL},
+ {name:'Любимое движение или прогулка',area:'Здоровье',count:1,days:[1,3,5]}
+];
+const htDate=d=>new Date(d+'T12:00:00Z');
+const htISO=d=>d.toISOString().slice(0,10);
+const htValid=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(htDate(d))&&htISO(htDate(d))===d;
+const htAdd=(date,n)=>{const d=htDate(date);d.setUTCDate(d.getUTCDate()+n);return htISO(d)};
+const htWeekday=d=>(htDate(d).getUTCDay()+6)%7+1;
+const htFmt=(d,opts={day:'numeric',month:'long'})=>htDate(d).toLocaleDateString('ru-RU',{...opts,timeZone:'UTC'});
+const htMonthEnd=d=>{const t=htDate(d.slice(0,7)+'-01');t.setUTCMonth(t.getUTCMonth()+1);t.setUTCDate(0);return htISO(t)};
+function htRange(mode,anchor){
+ if(mode==='week'){const start=htAdd(anchor,1-htWeekday(anchor));return [start,htAdd(start,6)]}
+ if(mode==='month')return [anchor.slice(0,7)+'-01',htMonthEnd(anchor)];
+ return [anchor.slice(0,4)+'-01-01',anchor.slice(0,4)+'-12-31'];
+}
+function htDates(a,b){let out=[];for(let d=a;d<=b&&out.length<367;d=htAdd(d,1))out.push(d);return out}
+const htId=id=>typeof id==='string'&&/^[A-Za-z0-9]{10,40}$/.test(id);
+const htCount=v=>Number.isInteger(v)&&v>=1&&v<=8;
+function htVersion(v){
+ if(!v||!htValid(v.from)||!htCount(v.count)||!Array.isArray(v.days)||!v.days.length||v.days.some(d=>!Number.isInteger(d)||d<1||d>7)||typeof v.name!=='string'||!v.name.trim())return null;
+ return {from:v.from,name:v.name.trim().slice(0,140),area:rmArea(v.area),count:v.count,days:[...new Set(v.days)].sort((a,b)=>a-b),active:v.active!==false};
+}
+function htReadHabit(doc){
+ try{if(!doc?.exists)return null;const x=JSON.parse(doc.data().text),id=doc.id.slice((HT_PREFIX+'def-').length);
+  if(x.v!==1||x.kind!=='habit'||!htId(id)||!Array.isArray(x.versions)||!x.versions.length)return null;
+  const vs=x.versions.map(htVersion);if(vs.some(v=>!v)||vs.some((v,i)=>i&&v.from<=vs[i-1].from))return null;
+  return {id,versions:vs,archived:x.archived===true,version:doc.data().text};
+ }catch{return null}
+}
+function htReadLog(doc,id,month){
+ try{if(!doc?.exists)return {};const x=JSON.parse(doc.data().text);if(x.v!==1||x.kind!=='habitLog'||x.id!==id||x.month!==month||!x.days||typeof x.days!=='object'||Array.isArray(x.days))return null;
+  const days={};for(const [d,v] of Object.entries(x.days)){if(!htValid(d)||!d.startsWith(month+'-')||!htCount(v?.target)||!Array.isArray(v.checked)||v.checked.some(n=>!Number.isInteger(n)||n<1||n>v.target))return null;
+   days[d]={target:v.target,checked:[...new Set(v.checked)].sort((a,b)=>a-b)};
+  }return days;
+ }catch{return null}
+}
+function htReadDocs(docs){
+ const habits=[],logs={},bad=[];
+ for(const d of docs){if(!d.id.startsWith(HT_PREFIX))continue;
+  if(d.id.startsWith(HT_PREFIX+'def-')){const x=htReadHabit(d);if(x)habits.push(x);else bad.push(d.id);}
+  else{const m=d.id.match(/^habit-v1-log-([A-Za-z0-9]{10,40})-(\d{4}-\d{2})$/);if(!m)continue;const x=htReadLog(d,m[1],m[2]);if(x===null)bad.push(d.id);else logs[m[1]+'-'+m[2]]=x;}
+ }
+ return {habits:habits.sort((a,b)=>a.versions[0].from.localeCompare(b.versions[0].from)||a.id.localeCompare(b.id)),logs,bad};
+}
+const htCurrent=x=>x.versions.at(-1);
+function htSchedule(x,date){let p=null;for(const v of x.versions){if(v.from>date)break;p=v;}return p;}
+const htLog=(r,id,date)=>r.ht.logs[id+'-'+date.slice(0,7)]?.[date];
+function htDay(r,x,date){
+ const v=htSchedule(x,date),log=htLog(r,x.id,date),scheduled=!!v?.active&&v.days.includes(htWeekday(date));
+ const target=log?.target||(scheduled?v.count:0);
+ return {target,checked:log?.checked||[],name:v?.name||htCurrent(x).name,area:v?.area||htCurrent(x).area};
+}
+function htStats(r,habits,dates,now=today()){
+ let done=0,target=0,full=0,days=0;
+ for(const date of dates){if(date>now)continue;let t=0,d=0;for(const x of habits){const v=htDay(r,x,date);t+=v.target;d+=v.checked.length;}target+=t;done+=d;if(t){days++;if(d>=t)full++;}}
+ return {done,target,full,days,pct:target?Math.round(done/target*100):null};
+}
+function htApplyVersion(x,v,archive,date,hasLog){
+ const from=hasLog?htAdd(date,1):date, versions=x.versions.filter(p=>p.from<from);
+ return {v:1,kind:'habit',archived:archive,versions:[...versions,{...v,from,active:!archive}]};
+}
+const htColl=uid=>jRoot(uid).collection('bookNotes');
+const htDef=(uid,id)=>htColl(uid).doc(HT_PREFIX+'def-'+id);
+const htLogRef=(uid,id,date)=>htColl(uid).doc(HT_PREFIX+'log-'+id+'-'+date.slice(0,7));
+function htData(title,obj,old){const text=JSON.stringify(obj);if(text.length>11800)throw Error('limit');const now=jNow();return {category:'energies',title:String(title).slice(0,100),text,favorite:false,createdAt:old?.createdAt||now,updatedAt:now};}
+const htLive=r=>rmLive(r)&&r.tab==='habits'&&!!r.ht;
+function htState(r){return r.htView||(r.htView={mode:'week',anchor:today(),date:today(),filter:'all',editor:null,showArchived:false});}
+function htRefresh(r){if(htLive(r))rmRender(r);}
+function htBusy(r,flag){r.busy=flag;const e=g('ht-section');if(e)e.setAttribute('aria-busy',String(flag));if(e)e.querySelectorAll('button,input,select').forEach(el=>{if(flag){if(!el.disabled){el.disabled=true;el.dataset.htBusy='1'}}else if(el.dataset.htBusy){el.disabled=false;delete el.dataset.htBusy}});}
+function htMsg(r,msg){r.message=msg;rmMessage(r,msg);}
+function htFreq(v){return (v.days.length===7?'Каждый день':v.days.map(n=>HT_DAYS[n-1]).join(' · '))+' · '+v.count+' '+(v.count===1?'раз':v.count<=4?'раза':'раз')+' в день';}
+function htCard(r,x,d){
+ const q=htDay(r,x,d),v=htSchedule(x,d)||htCurrent(x),cur=htCurrent(x),todayKey=today(),isToday=d===todayKey,done=q.checked.length;
+ const label=q.target?(done===q.target?'Выполнено':done?'В процессе':'Запланировано'):'Нет в расписании';
+ return '<article class="ht-habit '+(q.target&&done===q.target?'ht-done':'')+'"><div class="ht-habit-head"><div><span class="ht-area">'+h(q.area)+'</span><h4>'+h(q.name)+'</h4><p>'+h(htFreq(v))+(cur.from>todayKey?' · новые условия с '+h(htFmt(cur.from)):'')+'</p></div><span class="ht-count">'+done+'/'+q.target+'</span></div>'+
+ (q.target?'<div class="ht-slots" role="group" aria-label="'+h(q.name)+'">'+Array.from({length:q.target},(_,i)=>'<button type="button" class="ht-slot '+(q.checked.includes(i+1)?'checked':'')+'" aria-label="'+h(q.name+' — выполнение '+(i+1))+'" aria-pressed="'+q.checked.includes(i+1)+'" onclick="window.htMark(\''+x.id+'\',\''+d+'\','+(i+1)+','+(!q.checked.includes(i+1))+')"><span>'+(q.checked.includes(i+1)?'✓':i+1)+'</span><small>'+(q.target===1?'Отметить':(i+1)+'-й раз')+'</small></button>').join('')+'</div>':'')+
+ '<div class="ht-habit-foot"><span class="ht-state">'+h(label)+'</span>'+(isToday&&!x.archived?'<span><button class="ht-link" onclick="window.htEdit(\''+x.id+'\')">Изменить</button><button class="ht-link ht-remove" onclick="window.htArchive(\''+x.id+'\')">Удалить из активных</button></span>':'')+'</div></article>';
+}
+function htManageCard(x){
+ const v=htCurrent(x);return '<article class="ht-manage"><div><strong>'+h(v.name)+'</strong><small>'+h(v.area)+' · '+h(htFreq(v))+(v.from>today()?' · с '+h(htFmt(v.from)):'')+'</small></div><div><button class="ht-link" onclick="window.htEdit(\''+x.id+'\')">'+(x.archived?'Восстановить':'Изменить')+'</button>'+(!x.archived?'<button class="ht-link ht-remove" onclick="window.htArchive(\''+x.id+'\')">Удалить из активных</button>':'')+'</div></article>'
+}
+function htEditor(r){
+ const st=htState(r),e=st.editor;if(!e)return '';
+ const v=e.value;
+ return '<section class="rh-card ht-editor" id="ht-editor"><div class="ht-section-head"><h3>'+(e.id?'Настройки привычки':'Новая привычка')+'</h3><button class="ht-link" onclick="window.htCancel()">Закрыть</button></div><label>Название<input id="ht-name" maxlength="140" value="'+h(v.name||'')+'" placeholder="Например, читать 10 минут"></label><div class="ht-form-grid"><label>Направление<select id="ht-area">'+rmOptions([...(r.areas||RM_AREAS)],v.area||RM_UNASSIGNED)+'</select></label><label>Сколько раз в выбранный день?<select id="ht-count">'+Array.from({length:8},(_,i)=>'<option value="'+(i+1)+'" '+(v.count===i+1?'selected':'')+'>'+(i+1)+' '+(i===0?'раз':i<=3?'раза':'раз')+'</option>').join('')+'</select></label></div><label>Дни повторения</label><div class="ht-week-options"><button class="rh-btn rh-secondary" onclick="window.htChooseDays(7)">Ежедневно</button><button class="rh-btn rh-secondary" onclick="window.htChooseDays(5)">Будни</button><button class="rh-btn rh-secondary" onclick="window.htChooseDays(2)">Выходные</button></div><div class="ht-daypick">'+HT_DAYS.map((day,i)=>'<label><input class="ht-dayinput" type="checkbox" value="'+(i+1)+'" '+(v.days.includes(i+1)?'checked':'')+'><span>'+day+'</span></label>').join('')+'</div><p class="rh-muted">Отметь нужные дни недели. Привычка будет появляться сама в эти дни. '+(e.id?'Изменения не пересчитают предыдущие дни.':'Начало — сегодня.')+'</p><button class="rh-btn" onclick="window.htSave()">'+(e.id?'Сохранить изменения':'Создать привычку')+'</button></section>';
+}
+function htLegend(){return '<div class="ht-legend"><span><i class="ht-swatch full"></i>Выполнено</span><span><i class="ht-swatch partial"></i>Частично</span><span><i class="ht-swatch miss"></i>Без отметки</span><span><i class="ht-swatch off"></i>Не запланировано</span></div>'}
+function htCalendar(r,habits,mode,anchor){
+ const [start,end]=htRange(mode,anchor),now=today(),st=htState(r),all=htDates(start,end);
+ if(mode==='year'){
+  return '<div class="ht-year">'+Array.from({length:12},(_,i)=>{const m=start.slice(0,4)+'-'+String(i+1).padStart(2,'0')+'-01',s=htStats(r,habits,htDates(m,htMonthEnd(m)),now);return '<button class="ht-month-cell" '+(m>now?'disabled':'')+' onclick="window.htMonth(\''+m+'\')"><span>'+h(htFmt(m,{month:'short'}))+'</span><div class="ht-month-bar"><i style="width:'+(s.pct||0)+'%"></i></div><strong>'+(s.pct===null?'—':s.pct+'%')+'</strong><small>'+s.done+'/'+s.target+'</small></button>'}).join('')+'</div><p class="rh-muted">Нажми на месяц, чтобы увидеть отдельные дни.</p>';
+ }
+ const blanks=mode==='month'?htWeekday(start)-1:0;
+ return '<div class="ht-calendar">'+HT_DAYS.map(x=>'<span class="ht-weekday">'+x+'</span>').join('')+Array.from({length:blanks},()=>'<span></span>').join('')+all.map(d=>{const s=htStats(r,habits,[d],now),future=d>now,cl=!s.target?'off':s.done===s.target?'full':s.done?'partial':'miss';return '<button class="ht-cell '+cl+(d===st.date?' chosen':'')+(d===now?' current':'')+'" '+(future?'disabled':'')+' aria-label="'+h(htFmt(d,{day:'numeric',month:'long',year:'numeric'})+' · '+(future?'Будущий день':s.done+' из '+s.target))+'" onclick="window.htDate(\''+d+'\')"><b>'+Number(d.slice(-2))+'</b><small>'+(future?'—':s.target?s.done+'/'+s.target:'—')+'</small></button>';}).join('')+'</div>'+htLegend();
+}
+function htRender(r){
+ const st=htState(r),now=today(),habits=r.ht.habits,activeHabits=habits.filter(x=>!x.archived);
+ if(st.filter!=='all'&&!habits.some(x=>x.id===st.filter))st.filter='all';
+ const filtered=st.filter==='all'?habits:habits.filter(x=>x.id===st.filter),[start,end]=htRange(st.mode,st.anchor),dates=htDates(start,end),s=htStats(r,filtered,dates,now),todayStats=htStats(r,activeHabits,[now],now);
+ const todays=activeHabits.filter(x=>htDay(r,x,now).target);
+ const past=st.date!==now||st.filter!=='all';
+ const detail=past?filtered.filter(x=>htDay(r,x,st.date).target):[];
+ const rangeLabel=st.mode==='year'?start.slice(0,4):st.mode==='month'?htFmt(start,{month:'long',year:'numeric'}):htFmt(start)+' — '+htFmt(end,{day:'numeric',month:'long',year:'numeric'});
+ const histRows=filtered.map(x=>({x,s:htStats(r,[x],dates,now)})).filter(o=>o.s.target);
+ const examples=!activeHabits.length?'<section class="rh-card ht-examples"><h3>С чего начать</h3><p>Три готовых примера. Добавь нужный и настрой под себя — они не будут учитываться, пока ты их не создашь.</p>'+HT_TEMPLATES.map((t,i)=>'<button class="ht-template" onclick="window.htEdit(null,'+i+')"><span><strong>'+h(t.name)+'</strong><small>'+h(htFreq(t))+'</small></span><b>＋</b></button>').join('')+'</section>':'';
+ return '<div id="ht-section"><section class="ht-hero"><div class="ht-section-head"><div><h3>Трекер привычек</h3><p>Маленькие действия каждый день создают большие перемены.</p></div><button class="rh-btn" onclick="window.htEdit(null)">＋ Привычка</button></div><div class="ht-today-summary"><div><strong>'+todayStats.done+' / '+todayStats.target+'</strong><small>действий сегодня</small></div><div class="ht-today-progress"><div><i style="width:'+(todayStats.pct||0)+'%"></i></div><small>'+(todayStats.pct===null?'Добавь первую привычку':todayStats.pct+'% выполнено')+'</small></div></div></section>'+
+ (r.ht.bad.length?'<p class="rh-card" role="alert">Не все записи удалось прочитать. Повторить загрузку можно через обновление страницы. Повреждённые записи не изменяются.</p>':'')+
+ htEditor(r)+examples+'<section class="rh-card ht-today"><div class="ht-section-head"><div><h3>Сегодня</h3><p>'+h(htFmt(now,{weekday:'long',day:'numeric',month:'long'}))+'</p></div></div>'+
+ (todays.length?todays.map(x=>htCard(r,x,now)).join(''):'<p class="ht-empty">'+(activeHabits.length?'Сегодня нет запланированных повторений.':'Пока нет активных привычек.')+'</p>')+'</section>'+
+ '<section class="rh-card ht-history"><div class="ht-section-head"><div><h3>Мой прогресс</h3><p>История сохраняется по датам. Прошедшие дни можно открыть и уточнить отметки.</p></div></div><div class="ht-period" role="group" aria-label="Период прогресса">'+[['week','Неделя'],['month','Месяц'],['year','Год']].map(([k,n])=>'<button class="'+(st.mode===k?'selected':'')+'" aria-pressed="'+(st.mode===k)+'" onclick="window.htMode(\''+k+'\')">'+n+'</button>').join('')+'</div><div class="ht-nav"><button aria-label="Предыдущий период" onclick="window.htShift(-1)">‹</button><strong>'+h(rangeLabel)+'</strong><button aria-label="Следующий период" '+(end>=now?'disabled':'')+' onclick="window.htShift(1)">›</button></div><label>Привычка<select onchange="window.htFilter(this.value)"><option value="all">Все привычки</option>'+habits.map(x=>'<option value="'+x.id+'" '+(st.filter===x.id?'selected':'')+'>'+h(htCurrent(x).name+(x.archived?' (архив)':''))+'</option>').join('')+'</select></label><div class="ht-metrics"><div><strong>'+s.done+'<small> / '+s.target+'</small></strong><span>действий</span></div><div><strong>'+(s.pct===null?'—':s.pct+'%')+'</strong><span>регулярность</span></div><div><strong>'+s.full+'<small> / '+s.days+'</small></strong><span>дней по плану</span></div></div>'+htCalendar(r,filtered,st.mode,st.anchor)+
+ (histRows.length?'<div class="ht-breakdown"><h4>По привычкам</h4>'+histRows.map(({x,s})=>'<div class="ht-break-row"><span>'+h(htCurrent(x).name)+(x.archived?' · архив':'')+'</span><b>'+s.done+'/'+s.target+'</b><div class="ht-mini-bar"><i style="width:'+(s.pct||0)+'%"></i></div></div>').join('')+'</div>':'')+
+ (past&&st.mode!=='year'?'<div class="ht-past"><div class="ht-section-head"><h4>'+h(htFmt(st.date,{day:'numeric',month:'long',year:'numeric'}))+'</h4><button class="ht-link" onclick="window.htDate(\''+now+'\')">Сегодня</button></div>'+(detail.length?detail.map(x=>htCard(r,x,st.date)).join(''):'<p class="ht-empty">На эту дату нет запланированных действий.</p>')+'</div>':'')+
+ '<p class="rh-muted ht-history-note">В статистику входят только дни с начала привычки до сегодняшнего дня. Свободные дни не снижают процент. Пропуски остаются в истории и не превращаются в просроченные задачи.</p></section>'+
+ '<section class="rh-card ht-manage-section"><h3>Мои привычки</h3>'+ (activeHabits.length?activeHabits.map(htManageCard).join(''):'<p class="ht-empty">Добавь привычку выше.</p>')+
+ (habits.some(x=>x.archived)?'<details '+(st.showArchived?'open':'')+' ontoggle="window.htArchiveView(this.open)"><summary>Архив · '+habits.filter(x=>x.archived).length+'</summary><p class="rh-muted">Архивные привычки больше не появляются в плане, но их история сохранена.</p>'+habits.filter(x=>x.archived).map(htManageCard).join('')+'</details>':'')+'</section></div>';
+}
+window.htArchiveView=open=>{if(htLive(R))htState(R).showArchived=open};
+window.htEdit=(id,index)=>{const r=R;if(!htLive(r)||r.busy)return;const x=r.ht.habits.find(x=>x.id===id),template=HT_TEMPLATES[index];htState(r).editor={id:x?.id||null,value:x?{...htCurrent(x)}:template?{...template}:{name:'',area:RM_UNASSIGNED,count:1,days:HT_ALL}};htRefresh(r);g('ht-editor')?.scrollIntoView({behavior:'smooth',block:'start'});g('ht-name')?.focus();};
+window.htCancel=()=>{if(htLive(R)&&!R.busy){htState(R).editor=null;htRefresh(R);}};
+window.htChooseDays=n=>{if(htLive(R)&&!R.busy)g('ht-editor')?.querySelectorAll('.ht-dayinput').forEach(el=>{const d=Number(el.value);el.checked=n===7||n===5&&d<=5||n===2&&d>=6})};
+window.htMode=mode=>{const r=R;if(!htLive(r)||r.busy||!['week','month','year'].includes(mode))return;const st=htState(r);st.mode=mode;st.anchor=st.date;htRefresh(r)};
+window.htShift=n=>{const r=R;if(!htLive(r)||r.busy||![1,-1].includes(n))return;const st=htState(r),[start,end]=htRange(st.mode,st.anchor);let next=n===1?htAdd(end,1):htAdd(start,-1);if(next>today())return;st.anchor=next;st.date=next;htRefresh(r)};
+window.htMonth=d=>{if(htLive(R)&&!R.busy&&htValid(d)&&d<=today()){const st=htState(R);st.mode='month';st.anchor=d;st.date=d;htRefresh(R)}};
+window.htDate=d=>{if(htLive(R)&&!R.busy&&htValid(d)&&d<=today()){const st=htState(R);st.anchor=d;st.date=d;htRefresh(R)}};
+window.htFilter=id=>{if(htLive(R)&&!R.busy&&(id==='all'||R.ht.habits.some(x=>x.id===id))){htState(R).filter=id;htRefresh(R)}};
+window.htSave=async()=>{
+ const r=R;if(!htLive(r)||r.busy)return;const ed=htState(r).editor;if(!ed)return;
+ const name=(g('ht-name')?.value||'').trim().slice(0,140),count=Number(g('ht-count')?.value),area=rmArea(g('ht-area')?.value),days=[...g('ht-editor').querySelectorAll('.ht-dayinput:checked')].map(x=>Number(x.value)),date=today();
+ if(!name||!htCount(count)||!days.length)return htMsg(r,'Укажи название, количество и хотя бы один день недели.');
+ const v={from:date,name,area,count,days,active:true};const existing=ed.id?r.ht.habits.find(x=>x.id===ed.id):null;
+ if(!existing&&r.ht.habits.filter(x=>!x.archived).length>=60)return htMsg(r,'Сейчас можно вести до 60 активных привычек.');
+ const id=existing?.id||htColl(r.uid).doc().id,ref=htDef(r.uid,id);htBusy(r,true);htMsg(r,'Сохраняем привычку…');
+ try{
+  const result=await db.runTransaction(async tx=>{
+   const doc=await tx.get(ref),logDoc=await tx.get(htLogRef(r.uid,id,date));if(!htLive(r))throw Error('account changed');
+   const x=htReadHabit(doc),logs=htReadLog(logDoc,id,date.slice(0,7));
+   if(logs===null||doc.exists&&!x||existing&&x?.version!==existing.version||!existing&&doc.exists)throw Error('record changed');
+   const hasLog=!!logs[date],obj=x?htApplyVersion(x,v,false,date,hasLog):{v:1,kind:'habit',archived:false,versions:[v]};
+   const data=htData('Привычка · '+name,obj,doc.exists?doc.data():null);tx.set(ref,data);return {id,versions:obj.versions,archived:false,version:data.text};
+  });
+  if(htLive(r)){r.ht.habits=r.ht.habits.filter(x=>x.id!==id).concat(result);htState(r).editor=null;htMsg(r,'✓ Привычка сохранена'+(htCurrent(result).from>date?' · новое расписание с завтра':''));htRefresh(r);}
+ }catch(e){if(htLive(r))htMsg(r,e?.message==='record changed'?'Данные изменились в другом окне. Обнови страницу.':'Не удалось сохранить привычку. Текст остаётся в форме.');}finally{htBusy(r,false)}
+};
+window.htArchive=async id=>{
+ const r=R;if(!htLive(r)||r.busy)return;const x=r.ht.habits.find(q=>q.id===id);if(!x||x.archived||!confirm('Убрать «'+htCurrent(x).name+'» из активных? Все прежние отметки останутся в истории.'))return;
+ const date=today(),ref=htDef(r.uid,id);htBusy(r,true);htMsg(r,'Переносим привычку в архив…');
+ try{const result=await db.runTransaction(async tx=>{const doc=await tx.get(ref),ld=await tx.get(htLogRef(r.uid,id,date));if(!htLive(r))throw Error('account changed');const p=htReadHabit(doc),logs=htReadLog(ld,id,date.slice(0,7));if(!p||p.version!==x.version||logs===null)throw Error('record changed');
+  const obj=htApplyVersion(p,htCurrent(p),true,date,!!logs[date]);const data=htData('Привычка · '+htCurrent(p).name,obj,doc.data());tx.set(ref,data);return {id,versions:obj.versions,archived:true,version:data.text};});
+  if(htLive(r)){r.ht.habits=r.ht.habits.map(q=>q.id===id?result:q);htMsg(r,'✓ Привычка в архиве. История сохранена.');htRefresh(r);}
+ }catch(e){if(htLive(r))htMsg(r,'Не удалось изменить привычку. Обнови страницу и попробуй снова.');}finally{htBusy(r,false)}
+};
+window.htMark=async(id,date,slot,checked)=>{
+ const r=R;if(!htLive(r)||r.busy||!htId(id)||!htValid(date)||date>today()||!Number.isInteger(slot)||typeof checked!=='boolean')return;
+ const x=r.ht.habits.find(q=>q.id===id);if(!x)return;const shown=htDay(r,x,date);if(slot<1||slot>shown.target)return;
+ const ref=htLogRef(r.uid,id,date),month=date.slice(0,7);htBusy(r,true);htMsg(r,'Сохраняем отметку…');
+ try{const result=await db.runTransaction(async tx=>{
+   const doc=await tx.get(htDef(r.uid,id)),ld=await tx.get(ref);if(!htLive(r))throw Error('account changed');const habit=htReadHabit(doc),days=htReadLog(ld,id,month);if(!habit||days===null||habit.version!==x.version)throw Error('record changed');
+   const schedule=htSchedule(habit,date),entry=days[date],target=entry?.target||(schedule?.active&&schedule.days.includes(htWeekday(date))?schedule.count:0);if(target!==shown.target||slot>target||!target)throw Error('record changed');
+   const set=new Set(entry?.checked||[]);if(checked)set.add(slot);else set.delete(slot);
+   days[date]={target,checked:[...set].sort((a,b)=>a-b)};
+   tx.set(ref,htData('История привычки · '+month,{v:1,kind:'habitLog',id,month,days},ld.exists?ld.data():null));return days;
+  });if(htLive(r)){r.ht.logs[id+'-'+month]=result;htMsg(r,'✓ Отметка сохранена');htRefresh(r);}
+ }catch(e){if(htLive(r))htMsg(r,e?.message==='record changed'?'Расписание изменилось в другом окне. Обнови страницу.':'Не удалось сохранить отметку. Попробуй ещё раз.');}finally{htBusy(r,false)}
+};
+
+function rmOpen(s,initialTab='directions'){
+ if(!s||!own(s.uid))return;s.note=null;const r=R={uid:s.uid,birth:s.birth,year:today().slice(0,4),tab:initialTab,rows:[],goals:{},wheels:[],serial:0,busy:false,ready:false,message:'',area:'all'};
  host().innerHTML='<div id="rm-root"><section class="rm-hero"><div class="rm-hero-top"><div><small>ЛИЧНОЕ ПЛАНИРОВАНИЕ</small><h2>Моя дорожная карта</h2><p>От точки А к точке Б — через твои направления, цели и маленькие шаги.</p></div><span class="rm-compass" aria-hidden="true">↗</span></div><div class="rm-route"><span><i>А</i>Где я сейчас</span><b aria-hidden="true">······</b><span><i>→</i>Мои шаги</span><b aria-hidden="true">······</b><span><i>Б</i>Куда я иду</span></div><div class="rm-hero-actions"><button class="rh-btn" onclick="window.rmTab(\'today\')">Мои шаги сегодня</button><button class="rh-btn rh-secondary" onclick="window.senimRhythmOpen(\'day\')">Открыть прогноз</button></div></section><div id="rm-status" class="rm-status" role="status" aria-live="polite"></div><div id="rm-content"></div></div>';
  rmLoad(r);window.scrollTo(0,0);
 }
 window.rmRefresh=()=>{if(rmLive(R)&&!R.busy)rmLoad(R);};
-window.rmTab=tab=>{const r=R;if(!rmLive(r)||!r.ready||r.busy||!['directions','today','month','year','open','done'].includes(tab))return;r.tab=tab;r.area='all';rmRender(r);};
+window.rmTab=tab=>{const r=R;if(!rmLive(r)||!r.ready||r.busy||!['directions','today','habits','month','year','open','done'].includes(tab))return;r.tab=tab;r.area='all';rmRender(r);};
 window.rmFilter=v=>{const r=R;if(rmLive(r)&&!r.busy){r.area=v;rmRender(r);}};
 function rmOptions(areas,current){return [RM_UNASSIGNED,...areas].filter((a,i,b)=>b.indexOf(a)===i).map(a=>'<option value="'+h(a)+'"'+(rmSame(a,current)?' selected':'')+'>'+h(a)+'</option>').join('');}
 function rmRowHTML(r,row){const t=row.task,k=rmDue(t,row.key),idx=r.rows.indexOf(row),over=rmPast(t,row.key)&&!t.done;return '<article class="rm-task '+(t.done?'is-done':'')+'"><div class="rm-task-top"><label class="rm-check"><input type="checkbox" aria-label="'+h('Отметить: '+t.text)+'" '+(t.done?'checked':'')+' onchange="window.rmToggle('+idx+',this.checked)"><span>'+h(t.text)+'</span></label></div><div class="rm-tags"><span class="rm-chip rm-'+parts(row.key)+'">'+h(rmPeriodLabel(row.key))+'</span><span class="rm-chip">'+h(row.area)+'</span>'+(t.due&&t.due!==row.key?'<span class="rm-chip">Срок: '+h(title(k))+'</span>':'')+(over?'<span class="rm-chip rm-over">Перенести или завершить</span>':'')+(t.done&&t.completed?'<span class="rm-chip rm-green">Готово '+h(title(t.completed))+'</span>':'')+'</div><details class="rm-edit"><summary>Изменить направление или срок</summary><div class="rm-edit-grid"><label>Направление<select id="rm-area-'+idx+'">'+rmOptions(r.areas,row.area)+'</select></label><label>Дата действия<input id="rm-date-'+idx+'" type="date" value="'+(k.length===10?h(k):'')+'"></label></div><div class="rm-edit-actions"><button class="rh-btn rh-secondary" onclick="window.rmEdit('+idx+',false)">Сохранить</button><button class="rh-textbtn" onclick="window.rmEdit('+idx+',true)">На сегодня</button><button class="rh-textbtn" onclick="window.rmResetDate('+idx+')">Исходный период</button></div></details></article>';}
@@ -8621,16 +8887,16 @@ function rmDirectionCards(r){
 }
 function rmRender(r){
  if(!rmLive(r)||!r.ready)return;r.areas=rmAreasFrom(r.wheels,r.goals,r.rows);const now=today(),over=r.rows.filter(x=>!x.task.done&&rmPast(x.task,x.key,now)),todayRows=r.rows.filter(x=>!x.task.done&&rmDue(x.task,x.key)===now),open=r.rows.filter(x=>!x.task.done),done=r.rows.filter(x=>x.task.done);
- const tabs=[['directions','Направления'],['today','Сегодня'],['month','Месяц'],['year','Год'],['open','Незавершённые'],['done','Выполнено']];
+ const tabs=[['directions','Направления'],['today','Сегодня'],['habits','Привычки'],['month','Месяц'],['year','Год'],['open','Незавершённые'],['done','Выполнено']];
  const steps='<div class="rm-stats"><button onclick="window.rmTab(\'today\')"><strong>'+todayRows.length+'</strong><span>На сегодня</span></button><button onclick="window.rmTab(\'open\')"><strong>'+over.length+'</strong><span>Из прошлых периодов</span></button><button onclick="window.rmTab(\'done\')"><strong>'+done.length+'</strong><span>Выполнено всего</span></button></div>';
  const filter='<div class="rm-filters"><label>Направление<select onchange="window.rmFilter(this.value)"><option value="all">Все направления</option>'+[RM_UNASSIGNED,...r.areas].map(a=>'<option value="'+h(a)+'"'+(r.area===a?' selected':'')+'>'+h(a)+'</option>').join('')+'</select></label></div>';
  const list=rmGroup(r.rows,r.tab,now).filter(x=>r.area==='all'||rmSame(x.area,r.area));
- let content='';if(r.tab==='directions')content=rmDirectionCards(r);else if(r.tab==='today'){const overdue=list.filter(x=>rmPast(x.task,x.key,now)),current=list.filter(x=>!rmPast(x.task,x.key,now));content='<section class="rh-card"><h3>Сегодня · '+h(title(now))+'</h3>'+rmList(r,current,'На сегодня ничего не запланировано.')+'</section><section class="rh-card"><h3>Незавершённое из прошлых периодов · '+overdue.length+'</h3><p>Не нужно выполнять всё сразу. Оставь, перенеси на подходящий день или отметь выполненным.</p>'+rmList(r,overdue,'Нет незавершённых задач из прошлых периодов.')+'</section>';}
+ let content='';if(r.tab==='habits')content=htRender(r);else if(r.tab==='directions')content=rmDirectionCards(r);else if(r.tab==='today'){const overdue=list.filter(x=>rmPast(x.task,x.key,now)),current=list.filter(x=>!rmPast(x.task,x.key,now));content='<button class="rh-btn ht-roadmap-link" onclick="window.rmTab(\'habits\')"><span>Трекер привычек<small>Регулярные действия и мой прогресс</small></span><span>→</span></button><section class="rh-card"><h3>Сегодня · '+h(title(now))+'</h3>'+rmList(r,current,'На сегодня ничего не запланировано.')+'</section><section class="rh-card"><h3>Незавершённое из прошлых периодов · '+overdue.length+'</h3><p>Не нужно выполнять всё сразу. Оставь, перенеси на подходящий день или отметь выполненным.</p>'+rmList(r,overdue,'Нет незавершённых задач из прошлых периодов.')+'</section>';}
  else if(r.tab==='month'||r.tab==='year'){const scope=r.tab==='month'?now.slice(0,7):now.slice(0,4),same=list.filter(x=>rmDue(x.task,x.key)===scope),other=list.filter(x=>rmDue(x.task,x.key)!==scope);content='<section class="rh-card"><h3>'+h(title(scope))+' · '+(r.tab==='month'?'задачи месяца':'ориентиры года')+'</h3>'+rmList(r,same)+'</section><section class="rh-card"><h3>'+ (r.tab==='month'?'Шаги по дням':'Шаги по месяцам')+'</h3>'+rmList(r,other,'Пока нет запланированных шагов.')+'</section>';}
  else if(r.tab==='open'){const past=list.filter(x=>rmPast(x.task,x.key,now)),current=list.filter(x=>!rmPast(x.task,x.key,now)&&rmStart(rmDue(x.task,x.key))<=now),future=list.filter(x=>rmStart(rmDue(x.task,x.key))>now);content='<section class="rh-card"><h3>Из прошлых периодов · '+past.length+'</h3>'+rmList(r,past)+'</section><section class="rh-card"><h3>Текущие периоды · '+current.length+'</h3>'+rmList(r,current)+'</section><section class="rh-card"><h3>Запланировано на будущее · '+future.length+'</h3>'+rmList(r,future)+'</section>';}
  else content='<section class="rh-card"><h3>Выполненные действия · '+list.length+'</h3><p>История не исчезает. Можно вернуться к выполненному или снять отметку.</p>'+rmList(r,list.slice().sort((a,b)=>(b.task.completed||b.key).localeCompare(a.task.completed||a.key)))+'</section>';
  const form='<details class="rh-card rm-new" id="rm-new"><summary>＋ Добавить свою задачу</summary><label>Действие<input maxlength="250" id="rm-new-text" placeholder="Что именно я сделаю?"></label><div class="rm-edit-grid"><label>Направление<select id="rm-new-area">'+rmOptions(r.areas,RM_UNASSIGNED)+'</select></label><label>Период<select id="rm-new-period"><option value="day">Сегодня / конкретный день</option><option value="month">Текущий месяц</option><option value="year">Текущий год</option></select></label><label>Дата (для конкретного дня)<input type="date" id="rm-new-date" value="'+now+'"></label></div><button class="rh-btn" onclick="window.rmAdd()">Добавить в дорожную карту</button></details>';
- g('rm-content').innerHTML=steps+'<div class="rm-tabs" role="tablist">'+tabs.map(([k,v])=>'<button role="tab" aria-selected="'+(k===r.tab)+'" class="'+(k===r.tab?'selected':'')+'" onclick="window.rmTab(\''+k+'\')">'+v+(k==='open'?' · '+open.length:k==='done'?' · '+done.length:'')+'</button>').join('')+'</div>'+form+(r.tab==='directions'?'':filter)+content+'<div class="rm-bottom"><button class="rh-textbtn" onclick="window.senimRhythmOpen(\'archive\')">Архив прогнозов и рефлексий →</button></div>';rmMessage(r,r.message);
+ g('rm-content').innerHTML=(r.tab==='habits'?'':steps)+'<div class="rm-tabs" role="tablist">'+tabs.map(([k,v])=>'<button role="tab" aria-selected="'+(k===r.tab)+'" class="'+(k===r.tab?'selected':'')+'" onclick="window.rmTab(\''+k+'\')">'+v+(k==='open'?' · '+open.length:k==='done'?' · '+done.length:'')+'</button>').join('')+'</div>'+(r.tab==='habits'?'':form+(r.tab==='directions'?'':filter))+content+'<div class="rm-bottom"><button class="rh-textbtn" onclick="window.senimRhythmOpen(\'archive\')">Архив прогнозов и рефлексий →</button></div>';rmMessage(r,r.message);
 }
 window.rmNewArea=i=>{const r=R;if(!rmLive(r)||!r.areas[i])return;g('rm-new').open=true;g('rm-new-area').value=r.areas[i];g('rm-new').scrollIntoView({behavior:'smooth',block:'start'});g('rm-new-text').focus();};
 async function rmMutate(r,row,change){
